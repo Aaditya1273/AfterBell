@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
-import { getCurrency } from "@/app/actions/currency";
 import { CgError, describeCgError } from "@/lib/api/coingecko";
 import { ID, getPassport } from "@/lib/api/rwa";
 import { explainPassport } from "@/lib/explain";

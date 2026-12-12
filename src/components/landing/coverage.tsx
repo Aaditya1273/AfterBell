@@ -14,7 +14,7 @@ async function logos(): Promise<Map<string, string>> {
   const ids = [...new Set(WALL.flatMap((a) => a.tokens.slice(0, 8).map((t) => t.id)))].sort().slice(0, 250);
   try {
     const r = await cgGet<CgCoinMarket[]>("/coins/markets", { vs_currency: "usd", ids: ids.join(","), per_page: "250" }, { revalidate: 86_400 });
-    return new Map(r.data.flatMap((c) => (c.image ? [[c.id, c.image] as const] : [])));
+    return new Map(r.data.flatMap((c) => (c.image ? [[c.id, c.image.replace("/large/", "/small/")] as const] : [])));
   } catch {
     return new Map();
   }
