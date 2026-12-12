@@ -7,7 +7,8 @@ export const ENDPOINTS_USED = [
   { path: "/rwas/issuers/{id}", name: "RWA Issuer Data by ID", use: "Issuer page: its tokens and contracts" },
   { path: "/coins/markets", name: "Coins List with Market Data", use: "Each token's price, market cap, volume and logo, in one batched call" },
   { path: "/coins/{id}/market_chart", name: "Coin Historical Chart", use: "Reopen Ledger and bell gap: each token's hourly price for 90 days" },
-  { path: "/onchain/networks/{network}/tokens/{address}/pools", name: "Top Pools by Token Address", use: "AfterBell exit check: the deepest Solana pools (Raydium, Orca, Meteora…) and their 24h volume" },
+  { path: "/onchain/networks/{network}/tokens/{address}/pools", name: "Top Pools by Token Address", use: "Exit check and Pool Guard: every Solana pool of the token with both sides (include=base_token,quote_token); only pools that pay USDC/SOL count as exit depth" },
+  { path: "/onchain/pools/megafilter", name: "Pools Megafilter", use: "Squeeze Watch: every Solana pool quoted in a tokenized stock (quote_token_preset=rwa_stock), top volume and newest" },
   { path: "/onchain/wallets/{address}/balances", name: "Token Balances by Wallet Address", use: "Wallet check: the tokenized stocks a Solana wallet holds, valued in USD" },
   { path: "/global", name: "Crypto Global Market Data", use: "Market context and /api/verify btc-dominance" },
 ] as const;

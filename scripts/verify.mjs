@@ -56,6 +56,36 @@ await check("Exit depth comes from Solana pools (/api/check → CoinGecko onchai
   const c = await get("/api/check?rwa_id=tesla&side=sell&size=25000");
   return c.status === 200 && c.json.receipts?.depth?.endpoint?.startsWith("/onchain/networks/solana/tokens/");
 });
+await check("Pool Guard: every pool counted as exit depth pays USDC/USDT/SOL (read from the hashed response itself)", async () => {
+  const c = await get("/api/check?rwa_id=tesla&side=sell&size=25000");
+  const r = c.json.receipts?.depth;
+  if (!(c.json.pools?.pools > 0) || !r) throw new Error("no Pool Guard summary or depth receipt");
+  const q = new URLSearchParams({ endpoint: r.endpoint, params: new URLSearchParams(r.params).toString(), hash: r.responseHash });
+  const e = await get(`/api/evidence?${q}`);
+  const CASH = ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "So11111111111111111111111111111111111111112", "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo", "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH", "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB"];
+  const idx = [...r.field.matchAll(/data\[(\d+)\]/g)].map((m) => Number(m[1]));
+  return idx.length > 0 && idx.every((i) => {
+    const rel = e.json.response.data[i].relationships;
+    return [rel.base_token.data.id, rel.quote_token.data.id].some((id) => CASH.includes(id.replace(/^solana_/, "")));
+  });
+});
+await check("Squeeze Watch scans Solana meme/stock pools and flags them (/api/squeeze)", async () => {
+  const s = await get("/api/squeeze");
+  return s.status === 200 && s.json.scanned > 0 && s.json.pools.every((p) => !p.trap || p.flags.includes("meme_pair"));
+});
+await check("Liquidation Shield grades a real Kamino loan; its buffer recomputes here (/api/shield)", async () => {
+  const s = await get("/api/shield?address=54JMujhRfdfFq7ixFu6S4LTcThihaxoz6yPzWF8MgJ4Y");
+  const l = s.json.loans?.[0];
+  if (!l) throw new Error("no Kamino loan returned");
+  const S = l.stock.reduce((n, p) => n + p.valueUsd, 0), N = l.other.reduce((n, p) => n + p.valueUsd, 0);
+  const lStock = (l.liqLimitUsd * S) / (S + N), lOther = l.liqLimitUsd - lStock;
+  const buffer = 1 - (l.debtUsd - lOther) / lStock;
+  return Math.abs(buffer - l.result.buffer) < 1e-9 && l.result.closures > 0 && l.result.hits.every((h) => h.move <= -buffer);
+});
+await check("Reopen Ledger exports a CSV dataset (/api/ledger?format=csv)", async () => {
+  const c = await get("/api/ledger?format=csv");
+  return c.status === 200 && c.text.startsWith("rwa_id,asset,coin_id") && c.text.split("\n").length > 100;
+});
 await check("Solana wallet check finds tokenized stocks and checks them (/api/wallet)", async () => {
   const w = await get("/api/wallet?address=7ANWqbfHRqRr4Y7KgZguXJXoPk3HFoWLqq6ET8e9HRmb");
   return w.status === 200 && w.json.network === "solana" && w.json.tokenized.holdings > 0 && w.json.checked > 0;
