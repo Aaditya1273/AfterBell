@@ -11,7 +11,7 @@ const num = (v: unknown): number | null => (typeof v === "number" && Number.isFi
 /** Market context from CoinGecko /global. A failure never blanks the page: it becomes an error line. */
 export async function getDailyPulse(currency: string): Promise<DailyPulse> {
   const cur = currency.toLowerCase();
-  const out: DailyPulse = { generatedAt: new Date().toISOString(), fearGreed: null, altcoinSeason: null, global: null, errors: [] };
+  const out: DailyPulse = { generatedAt: new Date().toISOString(), global: null, errors: [] };
   try {
     const r = await cgGet<CgGlobal>(GLOBAL.metrics, {}, { revalidate: 300 });
     const d = r.data.data ?? {};

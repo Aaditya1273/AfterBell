@@ -20,29 +20,6 @@ export const metadata: Metadata = {
 };
 
 /** A thin 0–100 scale with a single ink marker. */
-function Scale({ value, left, right }: { value: number; left: string; right: string }) {
-  return (
-    <div className="mt-6">
-      <div className="relative h-px bg-foreground/25">
-        {[25, 50, 75].map((t) => (
-          <span key={t} className="absolute -top-1 h-2 w-px bg-foreground/25" style={{ left: `${t}%` }} />
-        ))}
-        <span className="absolute -top-[5px] size-[11px] -translate-x-1/2 rounded-full border-2 border-background bg-pulse" style={{ left: `${Math.min(Math.max(value, 0), 100)}%` }} />
-      </div>
-      <div className="mt-2 flex justify-between font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-        <span>{left}</span>
-        <span>{right}</span>
-      </div>
-    </div>
-  );
-}
-
-function season(v: number) {
-  if (v >= 75) return "Altcoin season";
-  if (v <= 25) return "Bitcoin season";
-  return "Neither season";
-}
-
 function MarketSkeleton() {
   return (
     <div className="flex flex-col gap-4" aria-busy>
@@ -62,41 +39,6 @@ async function PulseMarket({ currency }: { currency: string }) {
 
   return (
     <div className="flex flex-col gap-16">
-      <section className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2" style={{ boxShadow: "var(--shadow-paper)" }}>
-        <div className="bg-paper p-7 sm:p-10">
-          <p className="eyebrow">Market sentiment</p>
-          {pulse.fearGreed ? (
-            <>
-              <TruthReceipt receipt={pulse.fearGreed.receipt} display={String(pulse.fearGreed.value)} className="mt-5">
-                <span className="flex items-end gap-4">
-                  <span className="text-7xl font-semibold tracking-tight tabular">{pulse.fearGreed.value}</span>
-                  {pulse.fearGreed.classification && <span className="display mb-3 text-4xl">{pulse.fearGreed.classification}</span>}
-                </span>
-              </TruthReceipt>
-              <Scale value={pulse.fearGreed.value} left="Extreme fear" right="Extreme greed" />
-            </>
-          ) : (
-            <p className="mt-5 text-sm text-muted-foreground">The Fear &amp; Greed Index is unavailable right now.</p>
-          )}
-        </div>
-        <div className="bg-paper p-7 sm:p-10">
-          <p className="eyebrow">Market regime</p>
-          {pulse.altcoinSeason ? (
-            <>
-              <TruthReceipt receipt={pulse.altcoinSeason.receipt} display={String(pulse.altcoinSeason.value)} className="mt-5">
-                <span className="flex items-end gap-4">
-                  <span className="text-7xl font-semibold tracking-tight tabular">{pulse.altcoinSeason.value}</span>
-                  <span className="display mb-3 text-4xl">{season(pulse.altcoinSeason.value)}</span>
-                </span>
-              </TruthReceipt>
-              <Scale value={pulse.altcoinSeason.value} left="Bitcoin season" right="Altcoin season" />
-            </>
-          ) : (
-            <p className="mt-5 text-sm text-muted-foreground">The Altcoin Season Index is unavailable right now.</p>
-          )}
-        </div>
-      </section>
-
       <section className="flex flex-col gap-6">
         <h2 className="display text-2xl sm:text-3xl">The wider crypto market</h2>
         {g ? (

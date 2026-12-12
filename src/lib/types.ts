@@ -162,8 +162,6 @@ export interface RwaListRow extends RwaIdentity {
 
 export interface DailyPulse {
   generatedAt: string;
-  fearGreed: { value: number; classification: string | null; receipt: EvidenceReceipt } | null;
-  altcoinSeason: { value: number; receipt: EvidenceReceipt } | null;
   global: {
     totalMarketCap: number | null;
     totalVolume24h: number | null;

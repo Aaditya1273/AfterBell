@@ -12,6 +12,7 @@ import { LedgerLine } from "@/components/landing/ledger-line";
 import { ReceiptDocument } from "@/components/receipt/truth-receipt";
 import { WeekendTax } from "@/components/pulse/weekend-tax";
 import { Coverage } from "@/components/landing/coverage";
+import coverage from "@/data/coverage.json";
 
 // Live data on every visit: building it on a machine without CoinGecko access would bake in an empty page.
 export const dynamic = "force-dynamic";
@@ -69,13 +70,16 @@ export default async function Landing() {
           <SessionClock className="self-start rounded-full border bg-paper px-3 py-1" />
           <h1 className="display text-[2.75rem] leading-[1.04] sm:text-6xl lg:text-[4.25rem]">Know if a tokenized stock&apos;s price is real before you trade.</h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Tokenized stocks trade around the clock. The shares behind them don&apos;t. AfterBell checks a token against its share, the market session, its pools and its
-            issuer&apos;s terms, and shows you the receipt for every number.
+            Tokenized stocks trade around the clock on Solana. The shares behind them don&apos;t. AfterBell checks a token against its share, the market session, the
+            Solana pools you would trade into and its issuer&apos;s terms, and shows you the receipt for every number.
           </p>
           <RwaSearch />
           <LedgerLine />
           <p className="text-sm text-muted-foreground">
-            Building an agent?{" "}
+            <Link href="/wallet" className="font-medium text-action hover:underline">
+              Check your Solana wallet
+            </Link>{" "}
+            · Building an agent?{" "}
             <Link href="/developers" className="font-medium text-action hover:underline">
               Use the API and MCP server
             </Link>
@@ -129,6 +133,35 @@ export default async function Landing() {
       </section>
 
       <Coverage />
+
+      {/* Solana wallet */}
+      <section className="night">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:px-10 [&>*]:min-w-0">
+          <div className="flex flex-col gap-5">
+            <h2 className="rise-in display text-4xl leading-[1.1] sm:text-5xl">Could you sell what you hold, right now?</h2>
+            <p className="max-w-xl text-[17px] leading-relaxed text-night-muted">
+              Connect a Solana wallet, or paste any address. AfterBell reads its balances through the CoinGecko API, finds every tokenized stock, ETF and metal in it, and
+              checks the largest positions as a sell of the whole position: the price against the share, the market clock and the Solana pools you would sell into.
+              Read-only: nothing is signed.
+            </p>
+            <Link href="/wallet" className="press self-start rounded-full bg-[#7B3FE4] px-5 py-2.5 text-sm font-medium text-white">
+              Check a Solana wallet
+            </Link>
+          </div>
+          <ul className="flex flex-col gap-3 text-[15px] leading-relaxed text-night-muted">
+            {[
+              ["Every holding matched", `${coverage.totals.solanaTokens.toLocaleString("en-US")} tokenized-stock tokens live on Solana. Each one in the wallet is matched to the stock it tracks.`],
+              ["Sized to the position", "A $1.7M position isn't a $1,000 trade. The exit check uses the whole position against the deepest Raydium, Orca and Meteora pools."],
+              ["Then check another size", "Each position opens its own check, so you can see the size you could sell without moving the price."],
+            ].map(([t, d]) => (
+              <li key={t} className="rounded-[var(--radius-panel)] border border-night-line bg-night-raised p-5">
+                <p className="font-semibold text-night-text">{t}</p>
+                <p className="mt-1">{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* Receipts */}
       {featured?.p.aggregate && priceReceipt && (

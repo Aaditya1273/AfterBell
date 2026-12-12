@@ -1,5 +1,5 @@
 {
-  "name": "pulse",
+  "name": "afterbell",
   "version": "1.0.0",
   "private": true,
   "description": "PULSE — the verification layer for tokenized markets. RWA Passports and data receipts built on the CoinMarketCap API.",

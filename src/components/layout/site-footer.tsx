@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div>
           <div className="flex items-center gap-2">
             <PulseMark className="size-5" />
-            <span className="display text-2xl">Pulse</span>
+            <span className="display text-2xl">AfterBell</span>
           </div>
           <p className="display mt-3 max-w-xs text-xl text-muted-foreground">Know if the price is real before you trade.</p>
           <p className="mt-6 max-w-sm text-xs leading-relaxed text-muted-foreground">
