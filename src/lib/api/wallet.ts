@@ -1,19 +1,16 @@
 import "server-only";
-import coverage from "@/data/coverage.json";
 import { marketSession, type MarketSession } from "@/lib/session";
 import type { VerdictCode } from "@/lib/verdict";
 import { CgError, cgGet } from "./coingecko";
 import type { CgWalletBalances } from "./cg-types";
 import { checkTrade } from "./check";
+import { BY_COIN } from "./coverage-index";
 
 export const WALLET_BALANCES = (address: string) => `/onchain/wallets/${address}/balances`;
 /** Base58, 32–44 characters: a Solana public key. */
 export const SOLANA_ADDRESS = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 /** ponytail: full checks for the largest holdings only (about 4 upstream calls each; Workers allow 50 per request). */
 const CHECKED = 6;
-
-/** CoinGecko coin ID of a tokenized-stock token → its asset, from the dated coverage snapshot. */
-const INDEX = new Map(coverage.assets.flatMap((a) => a.tokens.map((t) => [t.id, { rwaId: a.rwaId, asset: a.symbol, name: a.name, issuer: t.issuer }] as const)));
 
 export interface WalletHolding {
   coinId: string;
@@ -58,7 +55,7 @@ export async function walletCheck(address: string, now?: Date): Promise<WalletCh
   const attrs = r.data.data?.attributes;
   const held = (attrs?.balances ?? [])
     .flatMap((b): WalletHolding[] => {
-      const hit = b.coingecko_coin_id ? INDEX.get(b.coingecko_coin_id) : undefined;
+      const hit = b.coingecko_coin_id ? BY_COIN.get(b.coingecko_coin_id) : undefined;
       if (!hit || !b.coingecko_coin_id) return [];
       return [
         {

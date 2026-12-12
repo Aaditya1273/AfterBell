@@ -4,6 +4,7 @@ import type { EvidenceReceipt } from "@/lib/types";
 import { access, doorFor, type Access, type Door, type Region } from "@/lib/doors";
 import { CLOSED_BAND, OPEN_BAND, preTradeCheck, type CheckResult, type Side } from "@/lib/verdict";
 import { calibratedBand } from "@/lib/ledger";
+import { FLAG_TEXT, type GuardSummary } from "@/lib/pool-guard";
 import { LEDGER_SNAPSHOT, type LedgerBasket } from "./ledger";
 import { readSnapshot } from "./snapshot";
 import { CgError } from "./coingecko";
@@ -23,6 +24,8 @@ export interface PreTradeAnswer {
   /** Issuer door (mint/redeem, legal form), sourced and dated. Null when the issuer isn't in the registry. */
   door: (Omit<Door, "match"> & { access: Access | null }) | null;
   receipts: { tokenPrice: EvidenceReceipt | null; reference: EvidenceReceipt | null; depth: EvidenceReceipt | null };
+  /** Pool Guard over the token's Solana pools (null off Solana). */
+  pools: GuardSummary | null;
   generatedAt: string;
 }
 
@@ -77,6 +80,16 @@ export async function checkTrade(opts: { rwaId: string; coinId?: string; side: S
     }
   }
 
+  const g = depth?.guard;
+  if (g) {
+    const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+    const parts = [`${g.cashPools} of ${g.pools} pools pay cash (USDC/SOL) and count as exit depth`];
+    if (g.memePools) parts.push(`${g.memePools} pair ${token.symbol ?? "it"} with meme coins (${usd(g.memeReserveUsd)}, not an exit)`);
+    if (g.traps && g.worst) parts.push(`${g.traps} look like squeeze traps, worst ${g.worst.name} on ${g.worst.dex ?? "a DEX"}: ${g.worst.flags.filter((f) => f !== "meme_pair").map((f) => FLAG_TEXT[f]).join(", ")}`);
+    if (g.offPrice) parts.push(`${g.offPrice} price it over 3% away from the cash pools`);
+    verdict.rows.push({ label: "Pool guard", value: parts.join("; ") });
+  }
+
   const d = doorFor(token.issuer?.name);
   const door = d ? { ...d, match: undefined, access: opts.region ? access(d, opts.region) : null } : null;
   if (door) verdict.rows.push({ label: "Issuer door", value: `${door.issuer}: ${door.sec}, ${door.shareholderRights ? "shareholder rights" : "no shareholder rights"}` });
@@ -97,6 +110,7 @@ export async function checkTrade(opts: { rwaId: string; coinId?: string; side: S
       reference: (!session.open && p.reference?.extendedReceipt) || p.reference?.receipt || null,
       depth: depth?.receipt ?? null,
     },
+    pools: depth?.guard ?? null,
     generatedAt: new Date().toISOString(),
   };
 }

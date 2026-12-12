@@ -85,8 +85,20 @@ export interface CgPool {
     volume_usd?: { h24?: string | null } | null;
     pool_created_at?: string | null;
     base_token_price_usd?: string | null;
+    quote_token_price_usd?: string | null;
+    price_change_percentage?: { h24?: string | null } | null;
   };
-  relationships?: { dex?: { data?: { id?: string } } };
+  relationships?: {
+    dex?: { data?: { id?: string } };
+    base_token?: { data?: { id?: string } };
+    quote_token?: { data?: { id?: string } };
+  };
+}
+
+/** Pools responses with `include=base_token,quote_token`: the tokens come back once, under `included`. */
+export interface CgPoolsResponse {
+  data?: CgPool[];
+  included?: { id?: string; type?: string; attributes?: { address?: string; symbol?: string; name?: string; coingecko_coin_id?: string | null } }[];
 }
 
 /** /onchain/wallets/{address}/balances */
