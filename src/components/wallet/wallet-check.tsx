@@ -12,12 +12,12 @@ import { cn } from "@/lib/utils";
 /** A public wallet that holds many tokenized stocks on Solana (a top TSLAx holder), for trying the check without connecting. */
 export const SAMPLE_WALLET = "7ANWqbfHRqRr4Y7KgZguXJXoPk3HFoWLqq6ET8e9HRmb";
 
-type Provider = { isPhantom?: boolean; connect: () => Promise<{ publicKey: { toString(): string } }> };
-const provider = (): Provider | null => {
+export type Provider = { isPhantom?: boolean; connect: () => Promise<{ publicKey: { toString(): string } }> };
+export const provider = (): Provider | null => {
   const w = window as unknown as { phantom?: { solana?: Provider }; solflare?: Provider; solana?: Provider };
   return w.phantom?.solana ?? w.solflare ?? w.solana ?? null;
 };
-const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+export const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 const pct = (x: number | null) => (x == null ? "—" : `${x >= 0 ? "+" : ""}${(x * 100).toFixed(2)}%`);
 
 export function WalletCheckPanel() {

@@ -45,6 +45,8 @@ export interface GradedWindow {
   lastCloseErrorBps: number;
   /** True when the median token price sat closer to the reopen than Friday's/yesterday's close did. */
   tokenBeatClose: boolean;
+  /** The token's lowest closed-market price vs the last close, in bps (what a 24/7 oracle on the token saw). */
+  tokenLowBps?: number;
 }
 
 export interface LedgerStats {
@@ -99,6 +101,7 @@ export function gradeWindows(token: Bar[], sessions: SessionBar[]): { windows: G
       medianPremiumBps: bps(med),
       lastCloseErrorBps: bps(closeErr),
       tokenBeatClose: Math.abs(med) < Math.abs(closeErr),
+      tokenLowBps: bps(Math.min(...inside) / prev.close - 1),
     });
   }
   return { windows, unit };
@@ -127,3 +130,10 @@ export function calibratedBand(missesBps: number[], floor: number, coverage = 0.
   const band = Math.max(floor, q);
   return { band, covered: xs.filter((x) => x / 10_000 <= band).length / xs.length, windows: xs.length };
 }
+
+/**
+ * The worst move a holder's collateral took across one closure, as a fraction (− = down):
+ * the lower of the share's reopen vs its last close (an oracle that follows the share jumps there)
+ * and the token's lowest closed-market price (an oracle on the token sees that first).
+ */
+export const closureMove = (w: GradedWindow) => Math.min(w.reopen / w.lastClose - 1, (w.tokenLowBps ?? Infinity) / 10_000);

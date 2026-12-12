@@ -12,7 +12,7 @@ export const CHART = (coinId: string) => `/coins/${coinId}/market_chart`;
 const DAYS = 90;
 
 /** A token's hourly USD price for the last 90 days (~2,160 points), from CoinGecko. */
-async function tokenHistory(coinId: string): Promise<{ bars: Bar[]; meta: ResponseMeta }> {
+export async function tokenHistory(coinId: string): Promise<{ bars: Bar[]; meta: ResponseMeta }> {
   const r = await cgGet<CgMarketChart>(CHART(coinId), { vs_currency: "usd", days: String(DAYS) }, { revalidate: 0 });
   return { bars: barsFromChart(r.data.prices), meta: r.meta };
 }

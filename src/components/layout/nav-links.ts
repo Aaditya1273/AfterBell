@@ -2,6 +2,7 @@
 export const NAV = [
   { href: "/passport", label: "Assets", match: ["/passport"] },
   { href: "/wallet", label: "Wallet", match: ["/wallet"] },
+  { href: "/shield", label: "Liquidation Shield", match: ["/shield"] },
   { href: "/squeeze", label: "Squeeze Watch", match: ["/squeeze"] },
   { href: "/ledger", label: "Reopen Ledger", match: ["/ledger"] },
   { href: "/assets", label: "All RWAs", match: ["/assets"] },
