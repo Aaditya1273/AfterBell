@@ -37,7 +37,7 @@ async function chart(symbol: string, params: Record<string, string>, revalidate:
   const url = `${BASE}/${symbol}`;
   try {
     const res = await fetch(`${url}?${new URLSearchParams(params)}`, {
-      headers: { "User-Agent": "Mozilla/5.0 (PULSE reference check)", Accept: "application/json" },
+      headers: { "User-Agent": "Mozilla/5.0 (AfterBell reference check)", Accept: "application/json" },
       signal: AbortSignal.timeout(7_000),
       next: { revalidate },
     });

@@ -50,7 +50,7 @@ export default function DevelopersPage() {
         <p className="eyebrow">Developer</p>
         <h1 className="mt-2 display text-4xl sm:text-5xl">Evidence API</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          The receipts behind every PULSE number, as JSON. Agents and scripts can ask a narrow, structured question and get the
+          The receipts behind every AfterBell number, as JSON. Agents and scripts can ask a narrow, structured question and get the
           value together with its source endpoint, timestamps, identifier, credit count and response hash. The API key stays on the server.
         </p>
       </header>
@@ -61,7 +61,7 @@ export default function DevelopersPage() {
           Tools: <code className="font-mono">pre_trade_check</code>, <code className="font-mono">market_session</code>, <code className="font-mono">door_status</code>,{" "}
           <code className="font-mono">reopen_grade</code>. A thin stdio client over this API, so the CoinGecko key never reaches the agent.
         </p>
-        <pre className="overflow-x-auto rounded-lg border bg-muted/40 p-3 font-mono text-[12px]">claude mcp add pulse -e PULSE_URL=https://pulse.zen-web.workers.dev -- node mcp/server.mjs</pre>
+        <pre className="overflow-x-auto rounded-lg border bg-muted/40 p-3 font-mono text-[12px]">claude mcp add pulse -e AFTERBELL_URL=https://afterbell.zen-web.workers.dev -- node mcp/server.mjs</pre>
         <p className="text-sm text-muted-foreground">
           Machine-readable docs:{" "}
           <a href="/llms.txt" className="font-medium text-action hover:underline">llms.txt</a>,{" "}
@@ -92,7 +92,7 @@ export default function DevelopersPage() {
             ))}
           </div>
           <p className="text-sm text-muted-foreground">
-            Agent-ready: register <code className="font-mono text-xs">/api/verify</code> as an HTTP tool. PULSE does not proxy or replace
+            Agent-ready: register <code className="font-mono text-xs">/api/verify</code> as an HTTP tool. AfterBell does not proxy or replace
             CoinGecko&apos;s own MCP server; it adds the provenance layer on top.
           </p>
         </div>

@@ -33,7 +33,7 @@ export default async function LedgerPage() {
           dangerouslySetInnerHTML={jsonLd({
             "@context": "https://schema.org",
             "@type": "Dataset",
-            name: "PULSE Reopen Ledger",
+            name: "AfterBell Reopen Ledger",
             description:
               "Closed-market (weekend, holiday and overnight) prices of tokenized stocks for the top-ranked stock RWAs, graded against where each listed share opened next: median premium, median miss and share of windows where the token beat the last close, by token and issuer.",
             url: `${SITE.url}/ledger`,

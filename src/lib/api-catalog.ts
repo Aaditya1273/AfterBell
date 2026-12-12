@@ -1,5 +1,5 @@
 /**
- * The public PULSE API, described once. llms.txt, llms-full.txt and
+ * The public AfterBell API, described once. llms.txt, llms-full.txt and
  * /openapi.json are all generated from this list so they can't drift apart.
  */
 
@@ -105,7 +105,7 @@ export const API: ApiRoute[] = [
     summary: "The exact CoinGecko response behind a receipt",
     description: "Returns the response envelope a receipt hashed, so anyone can recompute sha256 of its canonical JSON (keys sorted recursively). `matches` tells you whether the hash you passed reproduces.",
     params: [
-      { name: "endpoint", required: true, description: "A CoinGecko endpoint PULSE uses.", example: "/v3/fear-and-greed/latest" },
+      { name: "endpoint", required: true, description: "A CoinGecko endpoint AfterBell uses.", example: "/v3/fear-and-greed/latest" },
       { name: "params", description: "URL-encoded query string of the original call.", example: "" },
       { name: "hash", description: "The receipt's responseHash to compare.", example: "" },
     ],

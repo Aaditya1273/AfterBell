@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ------------------------------------------------------------------------
- * PULSE design tokens: the market's day and night.
+ * AfterBell design tokens: the market's day and night.
  * Day: cool paper, navy ink. Night: the "after the bell" chapter.
  * Brass = the bell / closed market / wait. Cobalt = the only action colour.
  * Status colours never double as brand colours.

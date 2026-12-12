@@ -11,16 +11,16 @@ const serif = Newsreader({ variable: "--font-instrument", subsets: ["latin"], st
 const sans = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "500", "600"] });
 const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"] });
 
-const title = "PULSE: know if a tokenized stock's price is real before you trade";
+const title = "AfterBell: know if a tokenized stock's price is real before you trade";
 const description =
-  "Free pre-trade checker for tokenized stocks. AfterBell checks a token against its listed share, the US market session, pool depth and the issuer's terms, with a CoinGecko receipt for every number.";
+  "Free pre-trade check for tokenized stocks on Solana. AfterBell checks a token against its listed share, the US market session, Solana pool depth and the issuer's terms, and checks every tokenized stock in a Solana wallet, with a CoinGecko receipt for every number.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: title, template: "%s · PULSE" },
+  title: { default: title, template: "%s · AfterBell" },
   description,
   applicationName: SITE.name,
-  keywords: ["tokenized stocks", "pre-trade check", "xStocks", "Ondo Global Markets", "RWA", "CoinGecko API", "weekend premium", "MCP"],
+  keywords: ["tokenized stocks", "Solana", "pre-trade check", "xStocks", "Ondo Global Markets", "RWA", "CoinGecko API", "Raydium", "weekend premium", "MCP"],
   alternates: { canonical: "/", types: { "text/markdown": "/llms.txt" } },
   openGraph: { title, description, type: "website", siteName: SITE.name, url: "/" },
   twitter: { card: "summary_large_image", title, description },

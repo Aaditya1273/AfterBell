@@ -20,17 +20,17 @@ export function PulseMark({ className }: { className?: string }) {
   );
 }
 
-/** Wordmark: mark + PULSE. */
+/** Wordmark: mark + AfterBell. */
 export function Logo({ className, descriptor = false }: { className?: string; descriptor?: boolean }) {
   return (
-    <Link href="/" className={cn("flex items-center gap-3", className)} aria-label="PULSE home">
+    <Link href="/" className={cn("flex items-center gap-3", className)} aria-label="AfterBell home">
       <PulseMark />
-      <span className="text-[17px] font-semibold tracking-tight">PULSE</span>
+      <span className="text-[17px] font-semibold tracking-tight">AfterBell</span>
       {descriptor && (
         <span className="hidden border-l pl-3 text-xs leading-tight text-muted-foreground lg:block">
-          The verification layer
+          Pre-trade checks for
           <br />
-          for tokenized markets
+          tokenized stocks on Solana
         </span>
       )}
     </Link>

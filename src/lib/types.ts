@@ -8,7 +8,7 @@ export type DataMode = "live" | "demo";
 /** `external`: a reference value from outside CoinGecko (e.g. the listed share price). Never shown as verified. */
 export type VerificationStatus = "verified" | "demo" | "unavailable" | "error" | "external";
 
-/** Where a number came from. Every important metric in PULSE carries one. */
+/** Where a number came from. Every important metric in AfterBell carries one. */
 export interface EvidenceReceipt {
   source: "CoinGecko" | "Yahoo Finance";
   /** Endpoint path, e.g. /rwas/tesla */
@@ -22,13 +22,13 @@ export interface EvidenceReceipt {
   /** JSON path of the value inside the response, e.g. tokenized_market_data.market_cap */
   field?: string;
   value: string | number | boolean | null;
-  /** When PULSE received the response (ISO 8601). */
+  /** When AfterBell received the response (ISO 8601). */
   retrievedAt: string;
   /** The record's own last_updated, if CoinGecko returned one. */
   sourceTimestamp?: string;
   creditCount?: number;
   elapsedMs?: number;
-  /** SHA-256 of the canonical JSON of the full response PULSE received. */
+  /** SHA-256 of the canonical JSON of the full response AfterBell received. */
   responseHash: string;
   verificationStatus: VerificationStatus;
   mode: DataMode;

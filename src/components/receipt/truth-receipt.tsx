@@ -69,7 +69,7 @@ export function ReceiptDocument({ receipt, display, animate = true }: { receipt:
       ? ([["Identifier", `${receipt.identifier.type} = ${receipt.identifier.value}`, true]] as [string, string, boolean][])
       : []),
     [cg ? "CoinGecko data timestamp" : "Source timestamp", receipt.sourceTimestamp ? formatUtcTime(receipt.sourceTimestamp) : "Not returned", true],
-    ["Retrieved by PULSE", formatUtcTime(receipt.retrievedAt), true],
+    ["Retrieved by AfterBell", formatUtcTime(receipt.retrievedAt), true],
     ["Credit count", receipt.creditCount != null ? String(receipt.creditCount) : "Not returned", true],
   ];
 
@@ -113,7 +113,7 @@ export function ReceiptDocument({ receipt, display, animate = true }: { receipt:
           <dd className="min-w-0">
             <span className="font-mono text-[11.5px] break-all">sha256:{receipt.responseHash}</span>
             <span className="mt-1 flex items-center gap-2">
-              <span className="text-[11px] text-muted-foreground">Fingerprint of the exact response PULSE received</span>
+              <span className="text-[11px] text-muted-foreground">Fingerprint of the exact response AfterBell received</span>
               <CopyButton text={receipt.responseHash} label="Copy response hash" />
             </span>
           </dd>
@@ -138,7 +138,7 @@ export function ReceiptDocument({ receipt, display, animate = true }: { receipt:
         <pre className="mt-2 overflow-x-auto rounded-lg border bg-background p-3 font-mono text-[11px] leading-relaxed">{curl}</pre>
         {cg && receipt.mode === "live" && (
           <a href={evidenceUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-medium underline underline-offset-4">
-            Open the exact response PULSE hashed
+            Open the exact response AfterBell hashed
           </a>
         )}
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">

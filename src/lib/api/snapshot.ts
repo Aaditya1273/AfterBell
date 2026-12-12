@@ -20,8 +20,8 @@ export interface Snapshot<T> {
   fresh: boolean;
 }
 
-// v2: ledger grades only prices from hours the share cannot trade (7 Dec 2026).
-const PREFIX = "snapshot:v2:";
+// cg1: CoinGecko data (12 Dec 2026). Never reads a snapshot built from another source.
+const PREFIX = "snapshot:cg1:";
 
 function bindings(): { kv: Kv | null; waitUntil: (p: Promise<unknown>) => void } {
   try {
@@ -63,7 +63,7 @@ export async function serveSnapshot<T>(key: string, build: () => Promise<T | nul
 }
 
 /**
- * Every CoinGecko response PULSE served, by its receipt hash, so `/api/evidence` can
+ * Every CoinGecko response AfterBell served, by its receipt hash, so `/api/evidence` can
  * return the exact bytes behind a receipt after the data cache has moved on.
  * ponytail: the Workers Cache API is per data centre and evictable; KV would be
  * global but the free plan allows 1,000 writes a day. Move to R2 if that matters.

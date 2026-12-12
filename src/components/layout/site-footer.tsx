@@ -36,7 +36,7 @@ export function SiteFooter() {
             <Image src="/pulse/logos/coingecko-wordmark.png" alt="CoinGecko" width={300} height={84} className="h-auto w-36" />
           </a>
           <p>Prices, tokens, issuers, pools and wallet balances from the CoinGecko API. Listed-share prices from Yahoo Finance.</p>
-          <p>PULSE checks data. It isn&apos;t investment advice and never places trades.</p>
+          <p>AfterBell checks data. It isn&apos;t investment advice and never places trades.</p>
         </div>
       </div>
     </footer>

@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="eyebrow">Not found</p>
       <h1 className="display text-5xl">We couldn’t find that page.</h1>
       <RwaSearch />
-      <Link href="/" className="text-sm text-muted-foreground underline underline-offset-4">Back to PULSE</Link>
+      <Link href="/" className="text-sm text-muted-foreground underline underline-offset-4">Back to AfterBell</Link>
     </div>
   );
 }

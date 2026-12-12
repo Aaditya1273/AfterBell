@@ -46,7 +46,7 @@ export function RwaSearch({ variant = "hero", autoFocus = false }: { variant?: "
           setActive(0);
         })
         .catch((e: unknown) => {
-          if ((e as Error).name !== "AbortError") setState({ status: "error", message: "Couldn't reach PULSE search" });
+          if ((e as Error).name !== "AbortError") setState({ status: "error", message: "Couldn't reach AfterBell search" });
         });
     }, 180);
     return () => {
@@ -65,7 +65,7 @@ export function RwaSearch({ variant = "hero", autoFocus = false }: { variant?: "
     if (!q.trim()) return;
     if (state.status === "done" && q === query && state.results.length) return go(state.results[active] ?? state.results[0]);
     setState({ status: "loading" });
-    const s = await lookup(q.trim()).catch(() => ({ status: "error", message: "Couldn't reach PULSE search" }) as State);
+    const s = await lookup(q.trim()).catch(() => ({ status: "error", message: "Couldn't reach AfterBell search" }) as State);
     setState(s);
     setOpen(true);
     if (s.status === "done" && s.results[0]) go(s.results[0]);

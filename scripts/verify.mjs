@@ -1,11 +1,11 @@
 // One command for judges and AI graders: checks the live deployment and the
-// saved evidence, and recomputes receipt hashes independently of PULSE's code.
+// saved evidence, and recomputes receipt hashes independently of AfterBell's code.
 //   npm run verify                  (defaults to the live site)
-//   PULSE_URL=http://localhost:3000 npm run verify
+//   AFTERBELL_URL=http://localhost:3000 npm run verify
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 
-const BASE = (process.env.PULSE_URL || "https://pulse.zen-web.workers.dev").replace(/\/$/, "");
+const BASE = (process.env.AFTERBELL_URL || "https://afterbell.zen-web.workers.dev").replace(/\/$/, "");
 // Same canonical form as src/lib/receipt.ts, written out again on purpose: an independent check.
 const canonical = (v) =>
   v === null || typeof v !== "object"
@@ -58,7 +58,7 @@ await check("Reopen Ledger has graded windows (/api/ledger)", async () => {
 });
 await check("Agent docs are served (/llms.txt, /openapi.json)", async () => {
   const [t, o] = await Promise.all([get("/llms.txt"), get("/openapi.json")]);
-  return t.status === 200 && /^# .*PULSE/.test(t.text) && o.status === 200 && o.json.openapi?.startsWith("3.1");
+  return t.status === 200 && /^# .*AfterBell/.test(t.text) && o.status === 200 && o.json.openapi?.startsWith("3.1");
 });
 for (const f of (await readdir("evidence/live")).filter((f) => f.endsWith(".json"))) {
   const j = JSON.parse(await readFile(`evidence/live/${f}`, "utf8"));

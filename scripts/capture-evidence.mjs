@@ -1,4 +1,4 @@
-// Captures real CMC responses for the endpoints PULSE uses into evidence/live/.
+// Captures real CMC responses for the endpoints AfterBell uses into evidence/live/.
 // Usage: CMC_API_KEY=... npm run evidence   (the key is sent only as a header and never written to disk)
 import { mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";

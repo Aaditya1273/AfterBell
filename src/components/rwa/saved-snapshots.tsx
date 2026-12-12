@@ -29,7 +29,7 @@ export function SavedSnapshots({ currency, editable = false, emptyHint }: { curr
         setData(r.ok ? { key, snap: body } : { key, error: body?.error?.title ?? "CoinGecko couldn’t return quotes right now." });
       })
       .catch((e: unknown) => {
-        if ((e as Error).name !== "AbortError") setData({ key, error: "Couldn’t reach PULSE." });
+        if ((e as Error).name !== "AbortError") setData({ key, error: "Couldn’t reach AfterBell." });
       });
     return () => ctrl.abort();
   }, [ids, currency, key]);

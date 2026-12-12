@@ -55,7 +55,7 @@ export function AfterBellPanel({ rwaId, tokens, initialToken }: { rwaId: string;
           const b = await r.json();
           setRes(r.ok ? { ok: true, a: b } : { ok: false, error: b?.error?.title ?? "The check didn't complete. Try again." });
         })
-        .catch((e: Error) => e.name !== "AbortError" && setRes({ ok: false, error: "PULSE didn't respond. Check your connection and try again." }))
+        .catch((e: Error) => e.name !== "AbortError" && setRes({ ok: false, error: "AfterBell didn't respond. Check your connection and try again." }))
         .finally(() => setLoading(false));
     }, 250);
     return () => {
@@ -182,7 +182,7 @@ export function AfterBellPanel({ rwaId, tokens, initialToken }: { rwaId: string;
             </div>
           )}
         </div>
-        <p className="text-xs text-muted-foreground">A check on the data, not investment advice. PULSE never places trades.</p>
+        <p className="text-xs text-muted-foreground">A check on the data, not investment advice. AfterBell never places trades.</p>
       </div>
 
       {/* Right: the evidence, then the door */}

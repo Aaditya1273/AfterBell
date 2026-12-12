@@ -31,8 +31,8 @@ async function loadFeatured(): Promise<{ p: Passport; check: PreTradeAnswer | nu
 
 const FAQ = [
   [
-    "What is PULSE?",
-    "PULSE is a free pre-trade checker for tokenized stocks. Before you buy or sell a token such as TSLAx or AAPLon, its AfterBell check compares the token's price with the listed share and the US market session, estimates how far your order would move its deepest pool, and shows what the token legally is. Every number links to the CoinGecko API response it came from.",
+    "What is AfterBell?",
+    "AfterBell is a free pre-trade check for tokenized stocks on Solana. Before you buy or sell a token such as TSLAx or NVDAx, it compares the token's price with the listed share and the US market session, estimates how far your order would move the Solana pools you would trade into, and shows what the token legally is. Connect a wallet and it checks every tokenized stock you hold. Every number links to the CoinGecko API response it came from.",
   ],
   [
     "Is a tokenized stock's weekend price real?",
@@ -40,13 +40,13 @@ const FAQ = [
   ],
   [
     "Where does the data come from?",
-    "Token prices, tokens, issuers and DEX pools come from the CoinGecko Pro API. The listed share's price comes from outside CoinGecko and is labelled that way. Issuer terms come from each issuer's own documents, with the date they were checked.",
+    "Token prices, tokens, issuers, Solana DEX pools and wallet balances come from the CoinGecko Pro API. The listed share's price comes from outside CoinGecko and is labelled that way. Issuer terms come from each issuer's own documents, with the date they were checked.",
   ],
   [
     "Can an AI agent use it?",
-    "Yes. There is a JSON API with an OpenAPI 3.1 description, an llms.txt guide, and an MCP server with four tools: pre-trade check, market session, issuer door and reopen grade. The API key stays on PULSE's server.",
+    "Yes. There is a JSON API with an OpenAPI 3.1 description, an llms.txt guide, and an MCP server with four tools: pre-trade check, market session, issuer door and reopen grade. The API key stays on AfterBell's server.",
   ],
-  ["Is this investment advice?", "No. PULSE checks data and says where it came from. It never recommends a trade and never places one."],
+  ["Is this investment advice?", "No. AfterBell checks data and says where it came from. It never recommends a trade and never places one."],
 ] as const;
 
 const CHECKS = [
@@ -69,7 +69,7 @@ export default async function Landing() {
           <SessionClock className="self-start rounded-full border bg-paper px-3 py-1" />
           <h1 className="display text-[2.75rem] leading-[1.04] sm:text-6xl lg:text-[4.25rem]">Know if a tokenized stock&apos;s price is real before you trade.</h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Tokenized stocks trade around the clock. The shares behind them don&apos;t. PULSE checks a token against its share, the market session, its pools and its
+            Tokenized stocks trade around the clock. The shares behind them don&apos;t. AfterBell checks a token against its share, the market session, its pools and its
             issuer&apos;s terms, and shows you the receipt for every number.
           </p>
           <RwaSearch />
@@ -137,11 +137,11 @@ export default async function Landing() {
             <div className="flex flex-col gap-5">
               <h2 className="rise-in display text-4xl leading-[1.1] sm:text-5xl">Every number comes with a receipt you can check.</h2>
               <p className="max-w-lg text-[17px] leading-relaxed text-muted-foreground">
-                Tap any figure to see the exact CoinGecko call and field it came from, when CoinGecko updated it, when PULSE fetched it, what it cost, and a SHA-256
-                fingerprint of the response. PULSE serves that exact response too, so you can recompute the hash yourself.
+                Tap any figure to see the exact CoinGecko call and field it came from, when CoinGecko updated it, when AfterBell fetched it, what it cost, and a SHA-256
+                fingerprint of the response. AfterBell serves that exact response too, so you can recompute the hash yourself.
               </p>
               <pre className="overflow-x-auto rounded-[var(--radius-chip)] border bg-background p-4 font-mono text-[12.5px] leading-relaxed">
-                {`curl -s "${process.env.SITE_URL ?? "https://pulse.zen-web.workers.dev"}/api/evidence?endpoint=…&hash=…" \\\n  | jq .matches   # true when the hash is reproduced`}
+                {`curl -s "${process.env.SITE_URL ?? "https://afterbell.zen-web.workers.dev"}/api/evidence?endpoint=…&hash=…" \\\n  | jq .matches   # true when the hash is reproduced`}
               </pre>
             </div>
             <div className="overflow-hidden rounded-[var(--radius-panel)] border">

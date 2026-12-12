@@ -50,7 +50,7 @@ async function resolveRwaId(params: URLSearchParams): Promise<string> {
   return hit.rwaId;
 }
 
-/** Answer one structured verification query from the PULSE evidence layer. */
+/** Answer one structured verification query from the AfterBell evidence layer. */
 export async function verify(query: VerifyQuery, params: URLSearchParams): Promise<VerifyAnswer> {
   const currency = params.get("convert")?.toLowerCase() ?? "usd";
   const cur = isCurrency(currency) ? currency : "usd";

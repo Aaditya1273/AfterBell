@@ -4,7 +4,7 @@ import { SITE } from "./site";
 import coverage from "@/data/coverage.json";
 
 const RULES = [
-  "PULSE checks data; it is not investment advice and never places trades.",
+  "AfterBell checks data; it is not investment advice and never places trades.",
   "Token data comes from the CoinGecko Pro API. Listed-share prices come from outside CoinGecko and are labelled `external`, never `verified`.",
   "Every number carries a receipt: endpoint, field, CoinGecko timestamp, retrieval time, credits and a SHA-256 of the response. `/api/evidence` returns that exact response.",
   "Live checks are fetched per request. The Reopen Ledger and bell gap are rebuilt after each US open (14:45 UTC weekdays); `builtAt` says when.",
@@ -31,7 +31,7 @@ const VERDICTS: [string, string][] = [
   ["FAIR_NOW", "None of the above: the price sits inside the fair band for this side and size."],
 ];
 
-/** llms.txt (llmstxt.org format): what PULSE is, the evidence for it, how to use it, where everything lives. */
+/** llms.txt (llmstxt.org format): what AfterBell is, the evidence for it, how to use it, where everything lives. */
 export function llmsTxt(full = false): string {
   const out: string[] = [
     `# ${SITE.product}`,
@@ -40,7 +40,7 @@ export function llmsTxt(full = false): string {
     "",
     `Live: ${SITE.url} · Video (3 min): https://www.youtube.com/watch?v=PFT8FbPk0Cc · Source: ${SITE.repo} · Built for the CoinGecko "Build with CoinGecko" Round 2, Real World Assets track.`,
     "",
-    "**The problem:** tokenized stocks trade 24/7, but the US market behind them is shut about 135.5 of 168 hours a week. In those hours nothing live confirms a token's price, and on-chain pools can be too thin to exit. PULSE answers one question before a trade: is this token's price real right now, for my side and size?",
+    "**The problem:** tokenized stocks trade 24/7, but the US market behind them is shut about 135.5 of 168 hours a week. In those hours nothing live confirms a token's price, and on-chain pools can be too thin to exit. AfterBell answers one question before a trade: is this token's price real right now, for my side and size?",
     "",
     "Rules for agents:",
     ...RULES.map((r) => `- ${r}`),
@@ -72,8 +72,8 @@ export function llmsTxt(full = false): string {
     "Install the stdio server (tools call this site's API; the CoinGecko key stays on the server):",
     "",
     "```bash",
-    `git clone ${SITE.repo} && cd PULSE && npm ci`,
-    `claude mcp add pulse -e PULSE_URL=${SITE.url} -- node mcp/server.mjs`,
+    `git clone ${SITE.repo} && cd AfterBell && npm ci`,
+    `claude mcp add pulse -e AFTERBELL_URL=${SITE.url} -- node mcp/server.mjs`,
     "```",
     "",
     ...MCP_TOOLS.map(([n, d]) => `- \`${n}\`: ${d}`),
@@ -98,7 +98,7 @@ export function llmsTxt(full = false): string {
     "- Price impact is a constant-product estimate across the three deepest pools; on concentrated-liquidity pools it can be off either way, so the verdict says \"Thin at this size\", not \"can't exit\".",
     "- `/v2/cryptocurrency/ohlcv/historical` is blocked on the Basic plan; history comes from DEX k-line candles instead.",
     "- Issuer doors cover five issuers (checked 17 Nov 2026). The Reopen Ledger grades the top six stock RWAs plus Tesla.",
-    "- Not investment advice. PULSE never places trades.",
+    "- Not investment advice. AfterBell never places trades.",
     "",
     "## Optional",
     `- [OpenAPI 3.1](${SITE.url}/openapi.json)`,
