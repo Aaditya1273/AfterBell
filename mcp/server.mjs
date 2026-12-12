@@ -78,6 +78,32 @@ server.registerTool(
 );
 
 server.registerTool(
+  "liquidation_shield",
+  {
+    title: "Liquidation Shield",
+    description:
+      "Would a loan backed by tokenized stocks survive the next US market closure? Pass a Solana address to read its Kamino xStocks loans, or coin_id + collateral_usd + debt_usd (+ liq_ltv) for a what-if. Returns per loan: buffer (how far the stock collateral can fall before liquidation), liquidation price per position, the past closures (90 days) that would have liquidated it, and the repayment that survives the worst one with a 1.5× margin. Read-only.",
+    inputSchema: {
+      address: z.string().regex(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/).optional().describe("Solana wallet address (base58)"),
+      coin_id: z.string().regex(/^[a-z0-9-]{1,100}$/).optional().describe("What-if collateral token, e.g. tesla-xstock"),
+      collateral_usd: z.number().positive().max(1e9).optional(),
+      debt_usd: z.number().min(0).max(1e9).optional(),
+      liq_ltv: z.number().gt(0).lt(1).optional().describe("Liquidation LTV as a fraction, default 0.75"),
+    },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  async (a) => {
+    try {
+      if (a.address) return text(await get("/api/shield", { address: a.address }));
+      if (!a.coin_id || a.collateral_usd == null || a.debt_usd == null) throw new Error("Pass address, or coin_id with collateral_usd and debt_usd");
+      return text(await get("/api/shield", { coin_id: a.coin_id, collateral: a.collateral_usd, debt: a.debt_usd, liq_ltv: a.liq_ltv }));
+    } catch (e) {
+      return fail(e);
+    }
+  }
+);
+
+server.registerTool(
   "squeeze_watch",
   {
     title: "Squeeze Watch",

@@ -31,6 +31,21 @@ export const API: ApiRoute[] = [
     example: "/api/wallet?address=7ANWqbfHRqRr4Y7KgZguXJXoPk3HFoWLqq6ET8e9HRmb",
   },
   {
+    path: "/api/shield",
+    operationId: "liquidationShield",
+    summary: "Liquidation Shield: would a loan against tokenized stocks survive the next US market closure?",
+    description:
+      "With address: every loan the Solana wallet has in Kamino's xStocks lending markets (Kamino API, outside CoinGecko). With coin_id, collateral, debt and liq_ltv: a what-if loan. Each loan gets its buffer (how far the stock collateral can fall before liquidation), the liquidation price per position, every closure of the last 90 days it would not have survived (worse of the share's reopen gap and the token's closed-market low, CoinGecko hourly prices), and the repayment that survives the worst one with a 1.5× margin. status: liquidatable, gap_risk, thin_buffer, covered, no_history.",
+    params: [
+      { name: "address", description: "Solana wallet address (base58). Reads its Kamino xStocks loans.", example: "54JMujhRfdfFq7ixFu6S4LTcThihaxoz6yPzWF8MgJ4Y" },
+      { name: "coin_id", description: "What-if: collateral token by CoinGecko coin ID.", example: "tesla-xstock" },
+      { name: "collateral", description: "What-if: collateral value in USD.", example: "10000" },
+      { name: "debt", description: "What-if: borrowed USD.", example: "6500" },
+      { name: "liq_ltv", description: "What-if: liquidation LTV as a fraction. Default 0.75.", example: "0.75" },
+    ],
+    example: "/api/shield?address=54JMujhRfdfFq7ixFu6S4LTcThihaxoz6yPzWF8MgJ4Y",
+  },
+  {
     path: "/api/squeeze",
     operationId: "squeezeWatch",
     summary: "Squeeze Watch: meme coins paired against tokenized stocks on Solana",
@@ -142,6 +157,7 @@ export const API: ApiRoute[] = [
 export const MCP_TOOLS = [
   ["pre_trade_check", "The AfterBell verdict for a token, side and size, with evidence and receipts."],
   ["wallet_check", "Every tokenized stock a Solana wallet holds, each checked as a sell of the whole position."],
+  ["liquidation_shield", "Whether a Kamino loan against tokenized stocks survives the next market closure, and what to repay."],
   ["squeeze_watch", "Solana pools pairing meme coins with tokenized stocks, flagged where a squeeze can fake the price."],
   ["market_session", "Whether the US market is open, and when it next opens."],
   ["door_status", "An issuer's mint/redeem terms, legal form and eligibility for a region."],

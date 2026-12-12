@@ -6,6 +6,8 @@ import { Loader2, Wallet } from "lucide-react";
 import { SEVERITY } from "@/components/rwa/verdict-style";
 import { CoinGeckoAttribution } from "@/components/attribution";
 import type { WalletCheck } from "@/lib/api/wallet";
+import type { ShieldReport } from "@/lib/api/shield";
+import { SHIELD_LABEL } from "@/lib/shield";
 import { formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -25,13 +27,20 @@ export function WalletCheckPanel() {
   const [data, setData] = useState<WalletCheck | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [loans, setLoans] = useState<ShieldReport | null>(null);
 
   async function run(addr: string) {
     const a = addr.trim();
     setAddress(a);
     setError(null);
     setData(null);
+    setLoans(null);
     setLoading(true);
+    // Loans against these stocks (Kamino), graded by the Liquidation Shield; best-effort, alongside the holdings.
+    fetch(`/api/shield?address=${encodeURIComponent(a)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b) => setLoans(b as ShieldReport | null))
+      .catch(() => {});
     try {
       const res = await fetch(`/api/wallet?address=${encodeURIComponent(a)}`);
       const body = await res.json();
@@ -115,6 +124,16 @@ export function WalletCheckPanel() {
               </div>
             ))}
           </dl>
+
+          {loans && loans.loans.length > 0 && (
+            <Link href={`/shield?address=${data.address}`} className="surface flex flex-wrap items-center justify-between gap-3 border-risk/35 p-4 hover:border-foreground/40">
+              <span className="text-sm">
+                <strong>{loans.loans.length} Kamino loan{loans.loans.length > 1 ? "s" : ""}</strong> against these stocks:{" "}
+                {loans.loans.map((l) => `${SHIELD_LABEL[l.result.status]} (${(l.result.buffer * 100).toFixed(1)}% buffer)`).join("; ")}
+              </span>
+              <span className="text-sm font-medium text-action">Open Liquidation Shield →</span>
+            </Link>
+          )}
 
           {data.holdings.length === 0 ? (
             <p className="surface p-5 text-sm text-muted-foreground">No tokenized stocks, ETFs or metals found in {short(data.address)} on Solana.</p>

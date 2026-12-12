@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Loader2, Pause, ShieldAlert, TriangleAlert, Wallet, type LucideIcon } from "lucide-react";
 import { CoinGeckoAttribution } from "@/components/attribution";
 import { provider, short } from "@/components/wallet/wallet-check";
@@ -152,6 +152,12 @@ export function ShieldPanel({ tokens }: { tokens: { coinId: string; symbol: stri
     setAddress(a.trim());
     return load(`address=${encodeURIComponent(a.trim())}`);
   };
+  // /shield?address=… (linked from the wallet check) runs straight away.
+  useEffect(() => {
+    const a = new URLSearchParams(window.location.search).get("address");
+    if (a) void Promise.resolve(a).then(run);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function connect() {
     const p = provider();

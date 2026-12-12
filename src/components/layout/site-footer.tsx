@@ -24,6 +24,9 @@ export function SiteFooter() {
         <nav className="grid grid-cols-2 gap-2 text-sm text-muted-foreground" aria-label="Footer">
           <Link href="/passport" className="hover:text-foreground">Assets</Link>
           <Link href="/ledger" className="hover:text-foreground">Reopen Ledger</Link>
+          <Link href="/wallet" className="hover:text-foreground">Wallet check</Link>
+          <Link href="/shield" className="hover:text-foreground">Liquidation Shield</Link>
+          <Link href="/squeeze" className="hover:text-foreground">Squeeze Watch</Link>
           <Link href="/pulse" className="hover:text-foreground">Pulse</Link>
           <Link href="/assets" className="hover:text-foreground">All RWAs</Link>
           <Link href="/saved" className="hover:text-foreground">Saved</Link>
