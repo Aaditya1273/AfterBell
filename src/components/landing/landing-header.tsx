@@ -5,9 +5,9 @@ import { HeaderShell } from "@/components/layout/site-nav";
 
 const LINKS = [
   ["/passport", "Assets"],
+  ["/wallet", "Wallet"],
   ["/ledger", "Reopen Ledger"],
-  ["/pulse", "Pulse"],
-    ["/developers", "Developer"],
+  ["/developers", "Developer"],
 ] as const;
 
 /** Landing nav: wordmark + descriptor, four doors into the app, one Launch App. */
