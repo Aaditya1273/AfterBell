@@ -19,6 +19,10 @@ export const BY_COIN = new Map(ALL.map((t) => [t.coinId, t] as const));
 /** Solana mint of a tokenized-stock token → its asset. */
 export const BY_MINT = new Map(ALL.flatMap((t) => (t.solana ? [[t.solana, t] as const] : [])));
 export const isStockMint = (mint: string) => BY_MINT.has(mint);
-/** Listed tickers of the tokenized assets (TSLA, NVDA, SPCX…), for spotting look-alike meme tokens. */
-const TICKERS = new Set(coverage.assets.filter((a) => a.assetType === "stock" || a.assetType === "etf").map((a) => a.symbol.toUpperCase()));
+/** Listed tickers and one-word names of the tokenized stocks (TSLA, NVIDIA…), for spotting look-alike meme tokens. */
+const TICKERS = new Set(
+  coverage.assets
+    .filter((a) => a.assetType === "stock" || a.assetType === "etf")
+    .flatMap((a) => [a.symbol.toUpperCase(), ...(/^[A-Za-z]{4,}$/.test(a.name) ? [a.name.toUpperCase()] : [])])
+);
 export const KNOWN = { isStock: isStockMint, isTicker: (s: string) => TICKERS.has(s) };

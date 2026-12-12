@@ -85,7 +85,7 @@ export async function checkTrade(opts: { rwaId: string; coinId?: string; side: S
     const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
     const parts = [`${g.cashPools} of ${g.pools} pools pay cash (USDC/SOL) and count as exit depth`];
     if (g.memePools) parts.push(`${g.memePools} pair ${token.symbol ?? "it"} with meme coins (${usd(g.memeReserveUsd)}, not an exit)`);
-    if (g.traps && g.worst) parts.push(`${g.traps} look like squeeze traps, worst ${g.worst.name} on ${g.worst.dex ?? "a DEX"}: ${g.worst.flags.filter((f) => f !== "meme_pair").map((f) => FLAG_TEXT[f]).join(", ")}`);
+    if (g.traps && g.worst) parts.push(`${g.traps} are high-risk (meme-paired and fresh, thin, churned or off-price), worst ${g.worst.name} on ${g.worst.dex ?? "a DEX"}: ${g.worst.flags.filter((f) => f !== "meme_pair").map((f) => FLAG_TEXT[f]).join(", ")}`);
     if (g.offPrice) parts.push(`${g.offPrice} price it over 3% away from the cash pools`);
     verdict.rows.push({ label: "Pool guard", value: parts.join("; ") });
   }

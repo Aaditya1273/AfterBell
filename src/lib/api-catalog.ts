@@ -31,11 +31,20 @@ export const API: ApiRoute[] = [
     example: "/api/wallet?address=7ANWqbfHRqRr4Y7KgZguXJXoPk3HFoWLqq6ET8e9HRmb",
   },
   {
+    path: "/api/squeeze",
+    operationId: "squeezeWatch",
+    summary: "Squeeze Watch: meme coins paired against tokenized stocks on Solana",
+    description:
+      "Every Solana pool that pairs a meme coin with a tokenized stock (CoinGecko megafilter, quote_token_preset=rwa_stock), held to CoinGecko's price for that stock token. Flags: meme_pair, lookalike (meme named like the stock), fresh (<72h), thin (<$10k), off_price (>3% from CoinGecko), churn (24h volume >20× reserve), pumped (>100% in 24h). trap = meme pair plus any other flag.",
+    params: [],
+    example: "/api/squeeze",
+  },
+  {
     path: "/api/check",
     operationId: "preTradeCheck",
     summary: "Pre-trade check for one tokenized stock",
     description:
-      "AfterBell verdict for buying or selling a USD amount of a token right now: FAIR_NOW, WAIT_FOR_THE_BELL, SWITCH_WRAPPER, CANT_EXIT_AT_SIZE, NOT_WHAT_THE_NAME_SAYS, OFF_FAIR_NOW or NO_PRICE, with evidence rows, data receipts and the issuer's door (legal form, redemption, eligibility).",
+      "AfterBell verdict for buying or selling a USD amount of a token right now: FAIR_NOW, WAIT_FOR_THE_BELL, SWITCH_WRAPPER, CANT_EXIT_AT_SIZE, NOT_WHAT_THE_NAME_SAYS, OFF_FAIR_NOW or NO_PRICE, with evidence rows, data receipts, the issuer's door (legal form, redemption, eligibility) and Pool Guard over the token's Solana pools (exit depth counts only pools that pay USDC/SOL; meme-paired, fresh, thin and off-price pools are flagged).",
     params: [
       { name: "rwa_id", required: true, description: "CoinGecko RWA ID of the underlying asset, e.g. tesla.", example: "tesla" },
       { name: "side", description: "buy or sell. Default buy.", enum: ["buy", "sell"], example: "buy" },
@@ -133,6 +142,7 @@ export const API: ApiRoute[] = [
 export const MCP_TOOLS = [
   ["pre_trade_check", "The AfterBell verdict for a token, side and size, with evidence and receipts."],
   ["wallet_check", "Every tokenized stock a Solana wallet holds, each checked as a sell of the whole position."],
+  ["squeeze_watch", "Solana pools pairing meme coins with tokenized stocks, flagged where a squeeze can fake the price."],
   ["market_session", "Whether the US market is open, and when it next opens."],
   ["door_status", "An issuer's mint/redeem terms, legal form and eligibility for a region."],
   ["reopen_grade", "How well each token's closed-market price predicted the next open."],

@@ -39,7 +39,7 @@ server.registerTool(
   {
     title: "AfterBell pre-trade check",
     description:
-      "Before buying or selling a tokenized stock: is this token's price real right now (US market session, listed-share reference), can the order fill at this size (depth of the deepest DEX pools), is a sibling wrapper better, and what does the token legally represent. Returns a verdict (FAIR_NOW, WAIT_FOR_THE_BELL, SWITCH_WRAPPER, CANT_EXIT_AT_SIZE, NOT_WHAT_THE_NAME_SAYS, OFF_FAIR_NOW, NO_PRICE) with evidence rows and data receipts. A price check, not advice.",
+      "Before buying or selling a tokenized stock: is this token's price real right now (US market session, listed-share reference), can the order fill at this size (depth of the deepest Solana pools that pay cash; Pool Guard flags meme-paired and off-price pools), is a sibling wrapper better, and what does the token legally represent. Returns a verdict (FAIR_NOW, WAIT_FOR_THE_BELL, SWITCH_WRAPPER, CANT_EXIT_AT_SIZE, NOT_WHAT_THE_NAME_SAYS, OFF_FAIR_NOW, NO_PRICE) with evidence rows and data receipts. A price check, not advice.",
     inputSchema: {
       ...asset,
       side: z.enum(["buy", "sell"]).default("buy"),
@@ -71,6 +71,23 @@ server.registerTool(
   async (a) => {
     try {
       return text(await get("/api/wallet", { address: a.address }));
+    } catch (e) {
+      return fail(e);
+    }
+  }
+);
+
+server.registerTool(
+  "squeeze_watch",
+  {
+    title: "Squeeze Watch",
+    description:
+      "Solana pools that pair a meme coin with a tokenized stock, each held to CoinGecko's price for that stock token and flagged: meme_pair, lookalike, fresh, thin, off_price, churn, pumped. Use before routing a tokenized-stock trade through anything but a USDC/SOL pool, or to spot a weekend squeeze.",
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  async () => {
+    try {
+      return text(await get("/api/squeeze"));
     } catch (e) {
       return fail(e);
     }
