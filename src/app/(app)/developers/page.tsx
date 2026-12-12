@@ -10,37 +10,43 @@ export const metadata: Metadata = {
 
 const RESPONSE = `{
   "query": "rwa-quote",
-  "answer": "Average tokenized price of GOLD: $4,018.18 (aggregate across tracked tokens).",
-  "value": 4018.181479970762,
+  "answer": "Average tokenized price of TSLA: $351.31 (aggregate across tracked tokens).",
+  "value": 351.3072177067581,
   "source": "CoinGecko",
-  "endpoint": "/coins/markets",
-  "params": { "rwa_id": "1", "convert": "USD", "skip_invalid": "true" },
-  "field": "data.rwa_assets[0].average_tokenized_price",
-  "identifier": { "type": "rwa_id", "value": "1" },
-  "retrievedAt": "2026-09-29T18:02:41.000Z",
-  "sourceTimestamp": "2026-09-29T18:02:39.000Z",
-  "responseHash": "3f9a1c…",
-  "creditCount": 1,
+  "endpoint": "/rwas/tesla",
+  "params": {
+    "tokens": "true",
+    "tokenized_market_data": "true"
+  },
+  "field": "tokenized_market_data.current_price",
+  "identifier": {
+    "type": "rwa_id",
+    "value": "tesla"
+  },
+  "retrievedAt": "2026-12-12T07:31:45.000Z",
+  "sourceTimestamp": "2026-12-12T07:30:30Z",
+  "responseHash": "e4218a…",
   "verificationStatus": "verified",
   "mode": "live"
 }`;
 
 const ROUTES = [
+  ["GET /api/wallet?address=", "Every tokenized stock a Solana wallet holds, each checked as a sell of the whole position"],
   ["GET /api/check?rwa_id=&side=&size=&region=", "AfterBell pre-trade check: verdict, evidence rows, receipts, issuer door"],
   ["GET /api/ledger[?rwa_id=]", "Reopen Ledger: closed-market token prices graded against the reopen"],
   ["GET /api/session", "US cash-session state and next open"],
   ["GET /api/doors[?issuer=&region=]", "Sourced issuer door registry (mint/redeem, legal form, eligibility)"],
   ["GET /api/evidence?endpoint=&params=&hash=", "The exact CoinGecko response behind a receipt, to recompute its SHA-256"],
   ["GET /api/reference?symbol=", "Listed-share reference price and session opens (outside CoinGecko)"],
-  ["GET /api/verify?q=…", "Structured verification: rwa-identity, rwa-quote, fear-and-greed, altcoin-season, btc-dominance"],
+  ["GET /api/verify?q=…", "Structured verification: rwa-identity, rwa-quote, btc-dominance"],
   ["GET /api/receipt?rwa_id=&field=", "Receipt for one Passport value (or &coin_id= for a token price)"],
   ["GET /api/rwa/map?q=", "Search: ticker or name → RWA identities"],
   ["GET /api/rwa/info?rwa_id=", "Normalized metadata"],
-  ["GET /api/rwa/quotes?rwa_id=1,2&convert=", "Batched tokenized quotes"],
-  ["GET /api/rwa/list?asset_type=", "Tracked RWAs by rank"],
+  ["GET /api/rwa/quotes?rwa_id=tesla,nvidia", "Batched tokenized quotes"],
+  ["GET /api/rwa/list?asset_type=", "RWAs by tokenized market cap"],
   ["GET /api/rwa/issuers", "Issuers"],
   ["GET /api/rwa/issuer?issuer_id=", "One issuer with linked tokens"],
-  ["GET /api/pulse?convert=", "Market context with receipts"],
+  ["GET /api/pulse", "Market context with receipts"],
 ];
 
 export default function DevelopersPage() {
@@ -61,7 +67,7 @@ export default function DevelopersPage() {
           Tools: <code className="font-mono">pre_trade_check</code>, <code className="font-mono">market_session</code>, <code className="font-mono">door_status</code>,{" "}
           <code className="font-mono">reopen_grade</code>. A thin stdio client over this API, so the CoinGecko key never reaches the agent.
         </p>
-        <pre className="overflow-x-auto rounded-lg border bg-muted/40 p-3 font-mono text-[12px]">claude mcp add pulse -e AFTERBELL_URL=https://afterbell.zen-web.workers.dev -- node mcp/server.mjs</pre>
+        <pre className="overflow-x-auto rounded-lg border bg-muted/40 p-3 font-mono text-[12px]">claude mcp add afterbell -e AFTERBELL_URL=https://afterbell.zen-web.workers.dev -- node mcp/server.mjs</pre>
         <p className="text-sm text-muted-foreground">
           Machine-readable docs:{" "}
           <a href="/llms.txt" className="font-medium text-action hover:underline">llms.txt</a>,{" "}

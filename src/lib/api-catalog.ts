@@ -22,13 +22,22 @@ export interface ApiRoute {
 
 export const API: ApiRoute[] = [
   {
+    path: "/api/wallet",
+    operationId: "walletCheck",
+    summary: "Every tokenized stock a Solana wallet holds, checked",
+    description:
+      "Reads a Solana wallet's balances through CoinGecko onchain wallet data, matches each tokenized stock, ETF or metal to the asset it tracks, and runs the AfterBell sell check on the largest positions at their full size. Read-only: nothing is signed.",
+    params: [{ name: "address", required: true, description: "Solana wallet address (base58).", example: "7ANWqbfHRqRr4Y7KgZguXJXoPk3HFoWLqq6ET8e9HRmb" }],
+    example: "/api/wallet?address=7ANWqbfHRqRr4Y7KgZguXJXoPk3HFoWLqq6ET8e9HRmb",
+  },
+  {
     path: "/api/check",
     operationId: "preTradeCheck",
     summary: "Pre-trade check for one tokenized stock",
     description:
       "AfterBell verdict for buying or selling a USD amount of a token right now: FAIR_NOW, WAIT_FOR_THE_BELL, SWITCH_WRAPPER, CANT_EXIT_AT_SIZE, NOT_WHAT_THE_NAME_SAYS, OFF_FAIR_NOW or NO_PRICE, with evidence rows, data receipts and the issuer's door (legal form, redemption, eligibility).",
     params: [
-      { name: "rwa_id", required: true, description: "CoinGecko RWA ID of the underlying asset (14 = Tesla).", example: "14" },
+      { name: "rwa_id", required: true, description: "CoinGecko RWA ID of the underlying asset, e.g. tesla.", example: "tesla" },
       { name: "side", description: "buy or sell. Default buy.", enum: ["buy", "sell"], example: "buy" },
       { name: "size", description: "Order size in USD. Default 1000.", example: "1000" },
       { name: "coin_id", description: "A specific token by CoinGecko coin ID; default is the largest priced one.", example: "tesla-xstock" },
@@ -42,7 +51,7 @@ export const API: ApiRoute[] = [
     summary: "Reopen Ledger: closed-market prices graded against the next open",
     description:
       "Without rwa_id: the headline basket for the top-ranked stock RWAs (median miss vs the next open, share of windows that beat the last close, issuer ranking). With rwa_id: every graded window for that asset's tokens. Rebuilt after each US open.",
-    params: [{ name: "rwa_id", description: "Optional CoinGecko RWA ID for one asset.", example: "14" }],
+    params: [{ name: "rwa_id", description: "Optional CoinGecko RWA ID for one asset.", example: "tesla" }],
     example: "/api/ledger",
   },
   {
@@ -50,7 +59,7 @@ export const API: ApiRoute[] = [
     operationId: "bellGap",
     summary: "Last completed US market closure for one asset, hour by hour",
     description: "Token path (CoinGecko DEX candles) against the listed share, the last close, the reopen, and the closed-market premium in bps.",
-    params: [{ name: "rwa_id", required: true, description: "CoinGecko RWA ID.", example: "14" }],
+    params: [{ name: "rwa_id", required: true, description: "CoinGecko RWA ID.", example: "tesla" }],
     example: "/api/bell-gap?rwa_id=tesla",
   },
   {
@@ -85,16 +94,16 @@ export const API: ApiRoute[] = [
     operationId: "passport",
     summary: "Everything about one RWA",
     description: "Identity, tokens with issuers and chains, tokenized aggregate, listed-share reference and receipts.",
-    params: [{ name: "rwa_id", required: true, description: "CoinGecko RWA ID.", example: "14" }],
+    params: [{ name: "rwa_id", required: true, description: "CoinGecko RWA ID.", example: "tesla" }],
     example: "/api/rwa/passport?rwa_id=tesla",
   },
   {
     path: "/api/verify",
     operationId: "verify",
     summary: "Answer one question with its receipt",
-    description: "Structured verification for agents: rwa-identity, rwa-quote, fear-and-greed, altcoin-season, btc-dominance.",
+    description: "Structured verification for agents: rwa-identity, rwa-quote, btc-dominance.",
     params: [
-      { name: "q", required: true, description: "Question id.", enum: ["rwa-identity", "rwa-quote", "fear-and-greed", "altcoin-season", "btc-dominance"], example: "rwa-quote" },
+      { name: "q", required: true, description: "Question id.", enum: ["rwa-identity", "rwa-quote", "btc-dominance"], example: "rwa-quote" },
       { name: "symbol", description: "Ticker for rwa-* questions.", example: "TSLA" },
     ],
     example: "/api/verify?q=rwa-quote&symbol=TSLA",
@@ -103,13 +112,13 @@ export const API: ApiRoute[] = [
     path: "/api/evidence",
     operationId: "evidence",
     summary: "The exact CoinGecko response behind a receipt",
-    description: "Returns the response envelope a receipt hashed, so anyone can recompute sha256 of its canonical JSON (keys sorted recursively). `matches` tells you whether the hash you passed reproduces.",
+    description: "Returns the exact CoinGecko response a receipt hashed, so anyone can recompute sha256 of its canonical JSON (keys sorted recursively). `matches` tells you whether the hash you passed reproduces.",
     params: [
-      { name: "endpoint", required: true, description: "A CoinGecko endpoint AfterBell uses.", example: "/v3/fear-and-greed/latest" },
-      { name: "params", description: "URL-encoded query string of the original call.", example: "" },
+      { name: "endpoint", required: true, description: "A CoinGecko endpoint AfterBell uses (wallet balances are never re-served).", example: "/rwas/tesla" },
+      { name: "params", description: "URL-encoded query string of the original call.", example: "tokens=true&tokenized_market_data=true" },
       { name: "hash", description: "The receipt's responseHash to compare.", example: "" },
     ],
-    example: "/api/evidence?endpoint=/v3/fear-and-greed/latest",
+    example: "/api/evidence?endpoint=/rwas/tesla&params=tokens%3Dtrue%26tokenized_market_data%3Dtrue",
   },
   {
     path: "/api/health",
@@ -123,6 +132,7 @@ export const API: ApiRoute[] = [
 
 export const MCP_TOOLS = [
   ["pre_trade_check", "The AfterBell verdict for a token, side and size, with evidence and receipts."],
+  ["wallet_check", "Every tokenized stock a Solana wallet holds, each checked as a sell of the whole position."],
   ["market_session", "Whether the US market is open, and when it next opens."],
   ["door_status", "An issuer's mint/redeem terms, legal form and eligibility for a region."],
   ["reopen_grade", "How well each token's closed-market price predicted the next open."],

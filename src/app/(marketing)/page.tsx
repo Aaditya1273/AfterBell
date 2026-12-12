@@ -45,7 +45,7 @@ const FAQ = [
   ],
   [
     "Can an AI agent use it?",
-    "Yes. There is a JSON API with an OpenAPI 3.1 description, an llms.txt guide, and an MCP server with four tools: pre-trade check, market session, issuer door and reopen grade. The API key stays on AfterBell's server.",
+    "Yes. There is a JSON API with an OpenAPI 3.1 description, an llms.txt guide, and an MCP server with five tools: pre-trade check, Solana wallet check, market session, issuer door and reopen grade. The API key stays on AfterBell's server.",
   ],
   ["Is this investment advice?", "No. AfterBell checks data and says where it came from. It never recommends a trade and never places one."],
 ] as const;
@@ -222,7 +222,7 @@ export default async function Landing() {
           <div className="flex flex-col gap-4">
             <h2 className="rise-in display text-4xl leading-[1.1] sm:text-5xl">Agents trade at 3 AM. Give them the check.</h2>
             <p className="max-w-lg text-[17px] leading-relaxed text-night-muted">
-              The same verdict, evidence and receipts as JSON, and as an MCP server with four tools: pre-trade check, market session, issuer door and reopen grade.
+              The same verdict, evidence and receipts as JSON, and as an MCP server with five tools: pre-trade check, Solana wallet check, market session, issuer door and reopen grade.
               The CoinGecko key stays on the server.
             </p>
             <Link href="/developers" className="self-start press rounded-full border border-night-line px-5 py-2.5 text-sm font-medium hover:border-night-text">

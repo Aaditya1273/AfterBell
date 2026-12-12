@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// AfterBell AfterBell MCP server (stdio). Thin client over a AfterBell deployment's
+// AfterBell MCP server (stdio). Thin client over an AfterBell deployment's
 // HTTP API, so the CoinGecko key stays on that server and never reaches the agent.
 //
 //   AFTERBELL_URL=https://afterbell.zen-web.workers.dev node mcp/server.mjs
 //
-// Claude Code: claude mcp add pulse -- node /path/to/AfterBell/mcp/server.mjs
+// Claude Code: claude mcp add afterbell -- node /path/to/AfterBell/mcp/server.mjs
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -31,7 +31,7 @@ async function resolveRwa({ rwa_id, symbol }) {
   return hit.rwaId;
 }
 
-const server = new McpServer({ name: "pulse-afterbell", version: "1.0.0" });
+const server = new McpServer({ name: "afterbell", version: "2.0.0" });
 const asset = { rwa_id: z.string().regex(/^[a-z0-9-]{1,100}$/).optional().describe("CoinGecko RWA ID, e.g. tesla"), symbol: z.string().max(15).optional().describe("Ticker, e.g. TSLA") };
 
 server.registerTool(
@@ -53,6 +53,24 @@ server.registerTool(
     try {
       const rwa_id = await resolveRwa(a);
       return text(await get("/api/check", { rwa_id, side: a.side, size: a.size_usd, coin_id: a.coin_id, region: a.region }));
+    } catch (e) {
+      return fail(e);
+    }
+  }
+);
+
+server.registerTool(
+  "wallet_check",
+  {
+    title: "Check a Solana wallet's tokenized stocks",
+    description:
+      "Every tokenized stock, ETF or metal a Solana wallet holds (CoinGecko onchain wallet balances), matched to the asset it tracks, with the AfterBell sell check on the largest positions at their full size: can this position be sold right now, and at what premium to the share. Read-only; nothing is signed.",
+    inputSchema: { address: z.string().regex(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/).describe("Solana wallet address (base58)") },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  async (a) => {
+    try {
+      return text(await get("/api/wallet", { address: a.address }));
     } catch (e) {
       return fail(e);
     }
