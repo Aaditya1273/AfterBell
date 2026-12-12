@@ -37,7 +37,7 @@ await check("AfterBell returns a verdict with receipts (/api/check, Tesla)", asy
   return c.status === 200 && typeof c.json.verdict?.code === "string" && c.json.receipts?.tokenPrice?.responseHash?.length === 64;
 });
 await check("A live receipt's SHA-256 recomputes here (/api/evidence)", async () => {
-  const e = await get("/api/evidence?endpoint=/v3/fear-and-greed/latest");
+  const e = await get("/api/evidence?endpoint=/global");
   return e.status === 200 && sha256(e.json.response) === e.json.responseHash;
 });
 await check("Live depth receipt: response hash reproduces and its value is what its field says", async () => {
@@ -47,10 +47,18 @@ await check("Live depth receipt: response hash reproduces and its value is what 
   const q = new URLSearchParams({ endpoint: r.endpoint, params: new URLSearchParams(r.params).toString(), hash: r.responseHash });
   const e = await get(`/api/evidence?${q}`);
   if (!(e.status === 200 && e.json.matches === true && sha256(e.json.response) === r.responseHash)) return false;
-  // The receipt's value must be what its field says, read from that response (e.g. "data[4].liqUsd + data[5].liqUsd").
+  // The receipt's value must be what its field says, read from that response (e.g. "data[0].attributes.reserve_in_usd + …").
   const read = (path) => path.match(/[^.[\]]+/g).reduce((o, k) => o?.[k], e.json.response);
   const sum = r.field.split(" + ").reduce((n, f) => n + Number(read(f)), 0);
   return Math.abs(sum - r.value) < 0.01;
+});
+await check("Exit depth comes from Solana pools (/api/check → CoinGecko onchain, network solana)", async () => {
+  const c = await get("/api/check?rwa_id=tesla&side=sell&size=25000");
+  return c.status === 200 && c.json.receipts?.depth?.endpoint?.startsWith("/onchain/networks/solana/tokens/");
+});
+await check("Solana wallet check finds tokenized stocks and checks them (/api/wallet)", async () => {
+  const w = await get("/api/wallet?address=7ANWqbfHRqRr4Y7KgZguXJXoPk3HFoWLqq6ET8e9HRmb");
+  return w.status === 200 && w.json.network === "solana" && w.json.tokenized.holdings > 0 && w.json.checked > 0;
 });
 await check("Reopen Ledger has graded windows (/api/ledger)", async () => {
   const l = await get("/api/ledger");
@@ -67,7 +75,7 @@ for (const f of (await readdir("evidence/live")).filter((f) => f.endsWith(".json
 }
 
 const width = Math.max(...results.map((r) => r[1].length));
-console.log(`\nPULSE verify against ${BASE}\n`);
+console.log(`\nAfterBell verify against ${BASE}\n`);
 for (const [s, n, why] of results) console.log(`${s === "PASS" ? "✓" : "✗"} ${s}  ${n.padEnd(width)}  ${why}`);
 const failed = results.filter((r) => r[0] === "FAIL").length;
 console.log(`\n${results.length - failed}/${results.length} passed\n`);

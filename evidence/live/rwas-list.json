@@ -1,0 +1,1905 @@
+{
+  "_note": "LIVE CoinGecko Pro API response captured by scripts/capture-evidence.mjs. API key omitted.",
+  "request": "GET /rwas/list?asset_type=etf",
+  "httpStatus": 200,
+  "capturedAt": "2026-12-12T07:32:59.815Z",
+  "sha256": "578449c9d756fd392e557464056357267ff0a3f1284e40c2aca0790f5a711530",
+  "response": [
+    {
+      "id": "2x-bitcoin-strategy-etf",
+      "symbol": "bitx",
+      "name": "2x Bitcoin Strategy ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "2x-ether-etf",
+      "symbol": "ethu",
+      "name": "2x Ether ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "abrdn-physical-palladium-shares-etf",
+      "symbol": "pall",
+      "name": "abrdn Physical Palladium Shares ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "abrdn-physical-platinum-shares-etf",
+      "symbol": "pplt",
+      "name": "abrdn Physical Platinum Shares ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "abrdn-physical-precious-metals-basket-shares-etf",
+      "symbol": "gltr",
+      "name": "abrdn Physical Precious Metals Basket Shares ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "abrdn-physical-silver-etf",
+      "symbol": "sivr",
+      "name": "abrdn Physical Silver ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ab-ultra-short-income-etf",
+      "symbol": "year",
+      "name": "AB Ultra Short Income ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "alpha-architect-1-3-month-box-etf",
+      "symbol": "boxx",
+      "name": "Alpha Architect 1-3 Month Box ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "amplify-cwp-enhanced-dividend-income-etf",
+      "symbol": "divo",
+      "name": "Amplify CWP Enhanced Dividend Income ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "amplify-junior-silver-miners-etf",
+      "symbol": "silj",
+      "name": "Amplify Junior Silver Miners ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ark-21-bitcoin-etf",
+      "symbol": "arkb",
+      "name": "ARK 21 Bitcoin ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ark-autonomous-technology-robotics-etf",
+      "symbol": "arkq",
+      "name": "ARK Autonomous Technology & Robotics ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ark-innovation-etf",
+      "symbol": "arkk",
+      "name": "ARK Innovation ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ark-space-defense-innovation-etf",
+      "symbol": "arkx",
+      "name": "ARK Space & Defense Innovation ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "bitwise-bitcoin-etf",
+      "symbol": "bitb",
+      "name": "Bitwise Bitcoin ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "breakwave-tanker-shipping-etf",
+      "symbol": "bwet",
+      "name": "Breakwave Tanker Shipping ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "coinshares-bitcoin-etf-common-of-beneficial-interest",
+      "symbol": "brrr",
+      "name": "Coinshares Bitcoin ETF Common of Beneficial Interest",
+      "asset_type": "etf"
+    },
+    {
+      "id": "corgi-lithography-semiconductor-photonics-etf",
+      "symbol": "euv",
+      "name": "Corgi Lithography & Semiconductor Photonics ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "csop-samsung-electronics-daily-2x-leveraged-product",
+      "symbol": "7747.hk",
+      "name": "CSOP Samsung Electronics Daily (2x) Leveraged Product",
+      "asset_type": "etf"
+    },
+    {
+      "id": "csop-sk-hynix-daily-max-2x-leveraged-product",
+      "symbol": "7709.hk",
+      "name": "CSOP SK Hynix Daily Max (2x) Leveraged Product",
+      "asset_type": "etf"
+    },
+    {
+      "id": "defiance-ai-power-infrastructure-etf",
+      "symbol": "aipo",
+      "name": "Defiance AI & Power Infrastructure ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "defiance-daily-target-2x-long-avgo-etf",
+      "symbol": "avgx",
+      "name": "Defiance Daily Target 2X Long AVGO ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "defiance-daily-target-2x-long-ionq-etf",
+      "symbol": "ionx",
+      "name": "Defiance Daily Target 2X Long IONQ ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "defiance-daily-target-2x-long-iren-etf",
+      "symbol": "ire",
+      "name": "Defiance Daily Target 2X Long IREN ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "defiance-daily-target-2x-long-mrna-etf",
+      "symbol": "mrnx",
+      "name": "Defiance Daily Target 2X Long MRNA ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "defiance-daily-target-2x-long-rklb-etf",
+      "symbol": "rklx",
+      "name": "Defiance Daily Target 2X Long RKLB ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "defiance-daily-target-2x-short-mu-etf",
+      "symbol": "muz",
+      "name": "Defiance Daily Target 2X Short MU ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "defiance-quantum-etf",
+      "symbol": "qtum",
+      "name": "Defiance Quantum ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-20-year-treasury-bull-3x-etf",
+      "symbol": "tmf",
+      "name": "Direxion Daily 20+ Year Treasury Bull 3X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-aapl-bull-2x-etf",
+      "symbol": "aapu",
+      "name": "Direxion Daily AAPL Bull 2X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-amzn-bull-2x-etf",
+      "symbol": "amzu",
+      "name": "Direxion Daily AMZN Bull 2X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-avgo-bull-2x-shares",
+      "symbol": "avl",
+      "name": "Direxion Daily AVGO Bull 2X Shares",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-financial-bear-3x-shares-etf",
+      "symbol": "faz",
+      "name": "Direxion Daily Financial Bear 3X Shares ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-financial-bull-3x-shares-etf",
+      "symbol": "fas",
+      "name": "Direxion Daily Financial Bull 3X Shares ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-ftse-china-bear-3x-etf",
+      "symbol": "yang",
+      "name": "Direxion Daily FTSE China Bear 3X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-ftse-china-bull-3x-etf",
+      "symbol": "yinn",
+      "name": "Direxion Daily FTSE China Bull 3X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-googl-bull-2x-etf",
+      "symbol": "ggll",
+      "name": "Direxion Daily GOOGL Bull 2X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-meta-bull-2x-etf",
+      "symbol": "metu",
+      "name": "Direxion Daily META Bull 2X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-msci-south-korea-bull-3x-etf",
+      "symbol": "koru",
+      "name": "Direxion Daily MSCI South Korea Bull 3X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-msft-bull-2x-etf",
+      "symbol": "msfu",
+      "name": "Direxion Daily MSFT Bull 2X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-mu-bull-2x-shares",
+      "symbol": "muu",
+      "name": "Direxion Daily MU Bull 2X Shares",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-semi-bear-3x-etf",
+      "symbol": "soxs",
+      "name": "Direxion Daily Semi Bear 3X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-semi-bull-3x-etf",
+      "symbol": "soxl",
+      "name": "Direxion Daily Semi Bull 3X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-small-cap-bear-3x-shares-etf",
+      "symbol": "tza",
+      "name": "Direxion Daily Small Cap Bear 3X Shares ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-small-cap-bull-3x-etf",
+      "symbol": "tna",
+      "name": "Direxion Daily Small Cap Bull 3x ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-s-p-500-bull-3x-etf",
+      "symbol": "spxl",
+      "name": "Direxion Daily S&P 500 Bull 3X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-s-p-biotech-bear-3x-shares-etf",
+      "symbol": "labd",
+      "name": "Direxion Daily S&P Biotech Bear 3x Shares ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-daily-s-p-biotech-bull-3x-shares-etf",
+      "symbol": "labu",
+      "name": "Direxion Daily S&P Biotech Bull 3x Shares ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "direxion-shares-etf-trust-direxion-daily-tsla-bull-2x-etf",
+      "symbol": "tsll",
+      "name": "Direxion Shares ETF Trust Direxion Daily TSLA Bull 2X ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "fidelity-aaa-clo",
+      "symbol": "faaa",
+      "name": "Fidelity AAA CLO",
+      "asset_type": "etf"
+    },
+    {
+      "id": "fidelity-solana-fund",
+      "symbol": "fsol",
+      "name": "Fidelity Solana Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "fidelity-total-bond-etf",
+      "symbol": "fbnd",
+      "name": "Fidelity Total Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "fidelity-wise-origin-bitcoin-fund",
+      "symbol": "fbtc",
+      "name": "Fidelity Wise Origin Bitcoin Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "first-trust-global-tactical-commodity-strategy-fund",
+      "symbol": "ftgc",
+      "name": "First Trust Global Tactical Commodity Strategy Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "first-trust-nasdaq-cybersecurity-etf",
+      "symbol": "cibr",
+      "name": "First Trust NASDAQ Cybersecurity ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-bitcoin-etf",
+      "symbol": "ezbc",
+      "name": "Franklin Bitcoin ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-clearbridge-enhanced-income",
+      "symbol": "ylde",
+      "name": "Franklin ClearBridge Enhanced Income",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-focused-growth-etf",
+      "symbol": "ffog",
+      "name": "Franklin Focused Growth ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-ftse-south-korea-etf",
+      "symbol": "flkr",
+      "name": "Franklin FTSE South Korea ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-high-yield-corporate-etf",
+      "symbol": "flhy",
+      "name": "Franklin High Yield Corporate ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-income-equity-focus-etf",
+      "symbol": "ince",
+      "name": "Franklin Income Equity Focus ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-intelligent-machines",
+      "symbol": "iqm",
+      "name": "Franklin Intelligent Machines",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-responsibly-sourced-gold-etf",
+      "symbol": "fgdl",
+      "name": "Franklin Responsibly Sourced Gold ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-senior-loan",
+      "symbol": "flbl",
+      "name": "Franklin Senior Loan",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-small-cap-enhanced",
+      "symbol": "fsml",
+      "name": "Franklin Small Cap Enhanced",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-us-core-bond-etf",
+      "symbol": "flcb",
+      "name": "Franklin US Core Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-us-equity-bitcoin-drip-index-etf",
+      "symbol": "fbeq",
+      "name": "Franklin US Equity Bitcoin Drip Index ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-u-s-equity-index",
+      "symbol": "uspx",
+      "name": "Franklin U.S. Equity Index",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-us-large-cap-multifactor-index-etf",
+      "symbol": "flql",
+      "name": "Franklin US Large Cap Multifactor Index ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-u-s-mid-cap-multi-factor",
+      "symbol": "flqm",
+      "name": "Franklin U.S. Mid Cap Multi-Factor",
+      "asset_type": "etf"
+    },
+    {
+      "id": "franklin-us-treasury-bond-etf",
+      "symbol": "flgv",
+      "name": "Franklin US Treasury Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-artificial-intelligence-technology-etf",
+      "symbol": "aiq",
+      "name": "Global X Artificial Intelligence & Technology ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-blockchain-etf",
+      "symbol": "bkch",
+      "name": "Global X Blockchain ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-copper-miners-etf",
+      "symbol": "copx",
+      "name": "Global X Copper Miners ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-data-center-digital-infrastructure-etf",
+      "symbol": "dtcr",
+      "name": "Global X Data Center & Digital Infrastructure ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-dax-germany",
+      "symbol": "dax",
+      "name": "Global X DAX Germany",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-defense-tech-etf",
+      "symbol": "shld",
+      "name": "Global X Defense Tech ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-lithium-battery-tech-etf",
+      "symbol": "lit",
+      "name": "Global X Lithium & Battery Tech ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-msci-argentina-etf",
+      "symbol": "argt",
+      "name": "Global X MSCI Argentina ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-nasdaq-100-covered-call-etf",
+      "symbol": "qyld",
+      "name": "Global X NASDAQ 100 Covered Call ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-robotics-artificial-intelligence-etf",
+      "symbol": "botz",
+      "name": "Global X Robotics & Artificial Intelligence ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-silver-miners-etf",
+      "symbol": "sil",
+      "name": "Global X Silver Miners ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-s-p-500-covered-call-etf",
+      "symbol": "xyld",
+      "name": "Global X S&P 500 Covered Call ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-space-tech-etf",
+      "symbol": "orbx",
+      "name": "Global X Space Tech ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-uranium-etf",
+      "symbol": "ura",
+      "name": "Global X Uranium ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "global-x-us-infrastructure-development-etf",
+      "symbol": "pave",
+      "name": "Global X US Infrastructure Development ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "graniteshares-2x-long-coin-daily-etf",
+      "symbol": "conl",
+      "name": "GraniteShares 2x Long COIN Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "graniteshares-2x-long-dell-daily-etf",
+      "symbol": "dlll",
+      "name": "GraniteShares 2X Long DELL Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "graniteshares-2x-long-intc-daily-etf",
+      "symbol": "intw",
+      "name": "GraniteShares 2X Long INTC Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "graniteshares-2x-long-mrvl-daily-etf",
+      "symbol": "mvll",
+      "name": "GraniteShares 2X Long MRVL Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "graniteshares-2x-long-nvda-daily-etf",
+      "symbol": "nvdl",
+      "name": "GraniteShares 2x Long NVDA Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "graniteshares-2x-long-sk-hynix-daily-etf",
+      "symbol": "skuu",
+      "name": "GraniteShares 2x Long SK Hynix Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "graniteshares-2x-short-coin-daily-etf",
+      "symbol": "coni",
+      "name": "GraniteShares 2x Short COIN Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "graniteshares-2x-short-sk-hynix-daily-etf",
+      "symbol": "skdd",
+      "name": "GraniteShares 2x Short SK Hynix Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "graniteshares-etf-trust-graniteshares-2x-short-nvda-daily-etf",
+      "symbol": "nvd",
+      "name": "GraniteShares ETF Trust GraniteShares 2x Short NVDA Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "grayscale-bitcoin-trust-etf",
+      "symbol": "gbtc",
+      "name": "Grayscale Bitcoin Trust ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "grayscale-ethereum-staking-etf",
+      "symbol": "ethe",
+      "name": "Grayscale Ethereum Staking ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "grayscale-zcash-trust-zec",
+      "symbol": "zcsh",
+      "name": "Grayscale Zcash Trust (ZEC)",
+      "asset_type": "etf"
+    },
+    {
+      "id": "hashdex-commodities-trust",
+      "symbol": "defi",
+      "name": "Hashdex Commodities Trust",
+      "asset_type": "etf"
+    },
+    {
+      "id": "health-care-select-sector-spdr-fund",
+      "symbol": "xlv",
+      "name": "Health Care Select Sector SPDR Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "iboxx-high-yield-corporate-bond-etf",
+      "symbol": "hyg",
+      "name": "iBoxx $ High Yield Corporate Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-april",
+      "symbol": "zapr",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr April",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-august",
+      "symbol": "zaug",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr August",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-december",
+      "symbol": "zdek",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr December",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-february",
+      "symbol": "zfeb",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr February",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-january",
+      "symbol": "zjan",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr January",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-july",
+      "symbol": "zjul",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr July",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-june",
+      "symbol": "zjun",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr June",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-march",
+      "symbol": "zmar",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr March",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-may",
+      "symbol": "zmay",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr May",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-november",
+      "symbol": "znov",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr November",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-october",
+      "symbol": "zoct",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr October",
+      "asset_type": "etf"
+    },
+    {
+      "id": "innovator-equity-defined-protection-etf-1-yr-september",
+      "symbol": "zsep",
+      "name": "Innovator Equity Defined Protection ETF - 1 Yr September",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-db-commodity-index-tracking-fund",
+      "symbol": "dbc",
+      "name": "Invesco DB Commodity Index Tracking Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-exchange-traded-fund-trust-invesco-water-resources-etf",
+      "symbol": "pho",
+      "name": "Invesco Exchange-Traded Fund Trust Invesco Water Resources ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-galaxy-bitcoin-etf",
+      "symbol": "btco",
+      "name": "Invesco Galaxy Bitcoin ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-nasdaq-100-etf",
+      "symbol": "qqqm",
+      "name": "Invesco NASDAQ 100 ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-optimum-yld-dvsfd-cmd-str-no-k-1-etf",
+      "symbol": "pdbc",
+      "name": "Invesco Optimum Yld Dvsfd Cmd Str No K-1 ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-phlx-semiconductor-etf",
+      "symbol": "soxq",
+      "name": "Invesco PHLX Semiconductor ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-qqq-etf",
+      "symbol": "qqq",
+      "name": "Invesco QQQ ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-qqq-trust-series-1",
+      "symbol": "qqqi",
+      "name": "Invesco QQQ Trust, Series 1",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-short-term-treasury-etf",
+      "symbol": "tbll",
+      "name": "Invesco Short Term Treasury ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-solar-etf",
+      "symbol": "tan",
+      "name": "Invesco Solar ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "invesco-s-p-500-momentum-etf",
+      "symbol": "spmo",
+      "name": "Invesco S&P 500 Momentum ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "investment-managers-series-trust-ii-tradr-2x-short-tsla-daily-etf",
+      "symbol": "tslq",
+      "name": "Investment Managers Series Trust II Tradr 2X Short TSLA Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ipath-series-b-s-p-500-vix-short-term-futures-etn",
+      "symbol": "vxx",
+      "name": "iPath Series B S&P 500 VIX Short-Term Futures ETN",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-0-1-year-treasury-bond-etf",
+      "symbol": "shv",
+      "name": "iShares 0-1 Year Treasury Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-0-3-month-treasury-bond-etf",
+      "symbol": "sgov",
+      "name": "iShares 0-3 Month Treasury Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-1-3-year-treasury-bond-etf",
+      "symbol": "shy",
+      "name": "iShares 1-3 Year Treasury Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-20-year-treasury-bond-etf",
+      "symbol": "tlt",
+      "name": "iShares 20+ Year Treasury Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-3-7-year-treasury-bond-etf",
+      "symbol": "iei",
+      "name": "iShares 3-7 Year Treasury Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-7-10-year-treasury-bond-etf",
+      "symbol": "ief",
+      "name": "iShares 7-10 Year Treasury Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-aaa-a-rated-corporate-bond-etf",
+      "symbol": "qlta",
+      "name": "iShares Aaa - A Rated Corporate Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-aaa-clo-active-etf",
+      "symbol": "cloa",
+      "name": "iShares AAA CLO Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-a-i-innovation-and-tech-active-etf",
+      "symbol": "bai",
+      "name": "iShares A.I. Innovation and Tech Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-biotechnology-etf",
+      "symbol": "ibb",
+      "name": "iShares Biotechnology ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-bitcoin-premium-income-etf",
+      "symbol": "bita",
+      "name": "Ishares Bitcoin Premium Income ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-bitcoin-trust",
+      "symbol": "ibit",
+      "name": "iShares Bitcoin Trust",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-broad-usd-high-yield-corporate-bond-etf",
+      "symbol": "ushy",
+      "name": "iShares Broad USD High Yield Corporate Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-china-large-cap-etf",
+      "symbol": "fxi",
+      "name": "iShares China Large-Cap ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-core-msci-eafe-etf",
+      "symbol": "iefa",
+      "name": "iShares Core MSCI EAFE ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-core-msci-emerging-markets-etf",
+      "symbol": "iemg",
+      "name": "iShares Core MSCI Emerging Markets ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-core-s-p-500-etf",
+      "symbol": "ivv",
+      "name": "iShares Core S&P 500 ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-core-s-p-midcap-etf",
+      "symbol": "ijh",
+      "name": "iShares Core S&P MidCap ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-core-s-p-small-cap-etf",
+      "symbol": "ijr",
+      "name": "iShares Core S&P Small-Cap ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-core-s-p-total-us-stock-market-etf",
+      "symbol": "itot",
+      "name": "iShares Core S&P Total US Stock Market ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-core-us-aggregate-bond-etf",
+      "symbol": "agg",
+      "name": "iShares Core US Aggregate Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-defense-industrials-active-etf",
+      "symbol": "idef",
+      "name": "iShares Defense Industrials Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-ethereum-trust",
+      "symbol": "etha",
+      "name": "iShares Ethereum Trust",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-euro-high-yield-corporate-bond-usd-hedged-etf",
+      "symbol": "euhy",
+      "name": "iShares Euro High Yield Corporate Bond USD Hedged ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-expanded-tech-software-etf",
+      "symbol": "igv",
+      "name": "iShares Expanded Tech-Software ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-flexible-income-active-etf",
+      "symbol": "binc",
+      "name": "iShares Flexible Income Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-floating-rate-loan-active-etf",
+      "symbol": "brln",
+      "name": "iShares Floating Rate Loan Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-global-clean-energy-etf",
+      "symbol": "icln",
+      "name": "iShares Global Clean Energy ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-global-government-bond-usd-hedged-active-etf",
+      "symbol": "ggov",
+      "name": "iShares Global Government Bond USD Hedged Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-global-timber-forestry-etf",
+      "symbol": "wood",
+      "name": "iShares Global Timber & Forestry ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-gold-trust",
+      "symbol": "iau",
+      "name": "iShares Gold Trust",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-high-yield-active-etf",
+      "symbol": "brhy",
+      "name": "iShares High Yield Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-high-yield-corporate-bond-bw-strat-etf",
+      "symbol": "hygw",
+      "name": "iShares High Yield Corporate Bond BW Strat ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-high-yield-systematic-bond-etf",
+      "symbol": "hydb",
+      "name": "iShares High Yield Systematic Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-iboxx-inv-grade-corporate-bond-etf",
+      "symbol": "lqd",
+      "name": "iShares iBoxx $ Inv Grade Corporate Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-international-country-rotation-active-etf",
+      "symbol": "coro",
+      "name": "iShares International Country Rotation Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-investment-grade-systematic-bond-etf",
+      "symbol": "igeb",
+      "name": "iShares Investment Grade Systematic Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-j-p-morgan-em-local-currency-bond-etf",
+      "symbol": "lemb",
+      "name": "iShares J.P. Morgan EM Local Currency Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-large-cap-core-active-etf",
+      "symbol": "blcr",
+      "name": "iShares Large Cap Core Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-brazil-etf",
+      "symbol": "ewz",
+      "name": "iShares MSCI Brazil ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-chile-etf",
+      "symbol": "ech",
+      "name": "iShares MSCI Chile ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-eafe-etf",
+      "symbol": "efa",
+      "name": "iShares MSCI EAFE ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-eafe-value-etf",
+      "symbol": "efv",
+      "name": "iShares MSCI EAFE Value ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-emerging-markets-etf",
+      "symbol": "eem",
+      "name": "iShares MSCI Emerging Markets ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-france",
+      "symbol": "ewq",
+      "name": "iShares MSCI France",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-germany",
+      "symbol": "ewg",
+      "name": "iShares MSCI Germany",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-india-etf",
+      "symbol": "inda",
+      "name": "iShares MSCI India ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-indonesia-etf",
+      "symbol": "eido",
+      "name": "iShares MSCI Indonesia ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-japan-etf",
+      "symbol": "ewj",
+      "name": "iShares MSCI Japan ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-south-korea-etf",
+      "symbol": "ewy",
+      "name": "iShares MSCI South Korea ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-taiwan-etf",
+      "symbol": "ewt",
+      "name": "Ishares Msci Taiwan ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-msci-united-kingdom",
+      "symbol": "ewu",
+      "name": "iShares MSCI United Kingdom",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-russell-1000-growth-etf",
+      "symbol": "iwf",
+      "name": "iShares Russell 1000 Growth ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-russell-2000-etf",
+      "symbol": "iwm",
+      "name": "iShares Russell 2000 ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-russell-2000-value-etf",
+      "symbol": "iwn",
+      "name": "iShares Russell 2000 Value ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-securitized-income-active-etf",
+      "symbol": "secu",
+      "name": "iShares Securitized Income Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-semiconductor-etf",
+      "symbol": "soxx",
+      "name": "iShares Semiconductor ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-short-duration-bond-active-etf",
+      "symbol": "near",
+      "name": "iShares Short Duration Bond Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-silver-trust",
+      "symbol": "slv",
+      "name": "iShares Silver Trust",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-s-p-small-cap-600-value-etf",
+      "symbol": "ijs",
+      "name": "iShares S&P Small-Cap 600 Value ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-systematic-alternatives-active-etf",
+      "symbol": "ialt",
+      "name": "iShares Systematic Alternatives Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-systematic-bond-etf",
+      "symbol": "sysb",
+      "name": "iShares Systematic Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-tips-bond-etf",
+      "symbol": "tip",
+      "name": "iShares TIPS Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-total-return-active-etf",
+      "symbol": "brtr",
+      "name": "iShares Total Return Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-treasury-bond-0-1yr-ucits-etf",
+      "symbol": "ib01.l",
+      "name": "iShares $ Treasury Bond 0-1yr UCITS ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-treasury-bond-1-3yr-ucits-etf",
+      "symbol": "ibta.l",
+      "name": "iShares $ Treasury Bond 1-3yr UCITS ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-trust-ishares-core-high-dividend",
+      "symbol": "hdv",
+      "name": "Ishares Trust Ishares Core High Dividend",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-us-aerospace-and-defense-etf",
+      "symbol": "ita",
+      "name": "iShares US Aerospace and Defense ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-us-equity-factor-rotation-active-etf",
+      "symbol": "dynf",
+      "name": "iShares US Equity Factor Rotation Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-us-industry-rotation-active-etf",
+      "symbol": "inro",
+      "name": "iShares US Industry Rotation Active ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "ishares-us-technology-etf",
+      "symbol": "iyw",
+      "name": "iShares US Technology ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "janus-henderson-aaa-clo-etf",
+      "symbol": "jaaa",
+      "name": "Janus Henderson AAA CLO ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "janus-henderson-b-bbb-clo-etf",
+      "symbol": "jbbb",
+      "name": "Janus Henderson B-BBB CLO ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "jpmorgan-equity-premium-income-etf",
+      "symbol": "jepi",
+      "name": "JPMorgan Equity Premium Income ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "jpmorgan-nasdaq-equity-premium-income-etf",
+      "symbol": "jepq",
+      "name": "JPMorgan Nasdaq Equity Premium Income ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "jpmorgan-ultra-short-income",
+      "symbol": "jpst",
+      "name": "JPMorgan Ultra-Short Income",
+      "asset_type": "etf"
+    },
+    {
+      "id": "kraneshares-csi-china-internet-etf",
+      "symbol": "kweb",
+      "name": "KraneShares CSI China Internet ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "kraneshares-sse-star-market-50-index-etf",
+      "symbol": "kstr",
+      "name": "KraneShares SSE STAR Market 50 Index ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "kraneshares-wahed-alternative-income-index-etf",
+      "symbol": "kwin",
+      "name": "KraneShares Wahed Alternative Income Index ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "leverage-shares-2x-long-crcl-daily-etf",
+      "symbol": "crcg",
+      "name": "Leverage Shares 2X Long CRCL Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "leverage-shares-2x-long-sk-hynix-daily-etf",
+      "symbol": "skhx",
+      "name": "Leverage Shares 2X Long SK Hynix Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "leverage-shares-2x-long-spcx-daily-etf",
+      "symbol": "spch",
+      "name": "Leverage Shares 2X Long SPCX Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "leverage-shares-2x-short-spacex-daily-etf",
+      "symbol": "sspc",
+      "name": "Leverage Shares 2X Short SpaceX Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "listed-funds-trust-wahed-dow-jones-islamic-world-etf",
+      "symbol": "umma",
+      "name": "Listed Funds Trust Wahed Dow Jones Islamic World ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "listed-funds-trust-wahed-ftse-usa-shariah-etf",
+      "symbol": "hlal",
+      "name": "Listed Funds Trust Wahed FTSE USA Shariah ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "pimco-0-5-year-high-yield-corporate-bond-index-etf",
+      "symbol": "hys",
+      "name": "PIMCO 0-5 Year High Yield Corporate Bond Index ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "plus-korea-defense-industry-index-etf",
+      "symbol": "kdef",
+      "name": "PLUS Korea Defense Industry Index ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "procure-etf-trust-ii-procure-space-etf",
+      "symbol": "ufo",
+      "name": "Procure ETF Trust II Procure Space ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-bitcoin-etf",
+      "symbol": "bito",
+      "name": "ProShares Bitcoin ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-nasdaq-100-high-income-etf",
+      "symbol": "iqqq",
+      "name": "ProShares Nasdaq-100 High Income ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-short-bitcoin-etf",
+      "symbol": "biti",
+      "name": "ProShares Short Bitcoin ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-short-qqq",
+      "symbol": "psq",
+      "name": "ProShares Short QQQ",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-short-s-p500",
+      "symbol": "sh",
+      "name": "ProShares Short S&P500",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-ultra-crc",
+      "symbol": "crca",
+      "name": "Proshares Ultra CRC",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-ultrapro-qqq",
+      "symbol": "tqqq",
+      "name": "ProShares UltraPro QQQ",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-ultrapro-short-qqq",
+      "symbol": "sqqq",
+      "name": "ProShares UltraPro Short QQQ",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-ultrapro-short-s-p-500",
+      "symbol": "spxu",
+      "name": "ProShares UltraPro Short S&P 500",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-ultrapro-s-p500-etf",
+      "symbol": "upro",
+      "name": "ProShares UltraPro S&P500 ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-ultra-qqq",
+      "symbol": "qld",
+      "name": "ProShares Ultra QQQ",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-ultrashort-20-year-treasury",
+      "symbol": "tbt",
+      "name": "ProShares UltraShort 20+ Year Treasury",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-ultrashort-s-p500",
+      "symbol": "sds",
+      "name": "ProShares UltraShort S&P500",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-ultra-sk-hynix",
+      "symbol": "skhu",
+      "name": "ProShares Ultra SK Hynix",
+      "asset_type": "etf"
+    },
+    {
+      "id": "proshares-ultra-vix-short-term-futures-etf",
+      "symbol": "uvxy",
+      "name": "ProShares Ultra VIX Short-Term Futures ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "roundhill-magnificent-seven-etf",
+      "symbol": "mags",
+      "name": "Roundhill Magnificent Seven ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "roundhill-meme-stock-etf",
+      "symbol": "meme",
+      "name": "Roundhill Meme Stock ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "roundhill-memory-etf",
+      "symbol": "dram",
+      "name": "Roundhill Memory ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "roundhill-neocloud-etf",
+      "symbol": "ncld",
+      "name": "Roundhill Neocloud ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "roundhill-photonics-optics-etf",
+      "symbol": "lyte",
+      "name": "Roundhill Photonics & Optics ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "roundhill-t-rex-2x-long-dram-daily-target-etf",
+      "symbol": "ram",
+      "name": "Roundhill T-REX 2X Long DRAM Daily Target ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "samsung-kodex-200-etf",
+      "symbol": "069500.ks",
+      "name": "Samsung KODEX 200 ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "schwab-international-equity-etf",
+      "symbol": "schf",
+      "name": "Schwab International Equity ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "schwab-us-dividend-equity-etf",
+      "symbol": "schd",
+      "name": "Schwab US Dividend Equity ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "schwab-us-reit-etf",
+      "symbol": "schh",
+      "name": "Schwab US REIT ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "simplify-volatility-premium-etf",
+      "symbol": "svol",
+      "name": "Simplify Volatility Premium ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "spdr-bloomberg-1-3-month-t-bill-etf",
+      "symbol": "bil",
+      "name": "SPDR Bloomberg 1-3 Month T-Bill ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "spdr-bridgewater-all-weather-etf",
+      "symbol": "allw",
+      "name": "SPDR Bridgewater All Weather ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "spdr-euro-stoxx-50",
+      "symbol": "fez",
+      "name": "SPDR EURO STOXX 50",
+      "asset_type": "etf"
+    },
+    {
+      "id": "spdr-gold-shares",
+      "symbol": "gld",
+      "name": "SPDR Gold Shares",
+      "asset_type": "etf"
+    },
+    {
+      "id": "spdr-s-p-500-etf-trust",
+      "symbol": "spy",
+      "name": "SPDR S&P 500 ETF Trust",
+      "asset_type": "etf"
+    },
+    {
+      "id": "spdr-s-p-biotech-etf",
+      "symbol": "xbi",
+      "name": "SPDR S&P Biotech ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "sp-funds-dow-jones-global-sukuk-etf",
+      "symbol": "spsk",
+      "name": "SP Funds Dow Jones Global Sukuk ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "sp-funds-s-p-500-sharia-etf",
+      "symbol": "spus",
+      "name": "SP Funds S&P 500 Sharia ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "sp-funds-s-p-global-reit-sharia-etf",
+      "symbol": "spre",
+      "name": "SP Funds S&P Global REIT Sharia ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "sp-funds-s-p-global-technology-etf",
+      "symbol": "spte",
+      "name": "SP Funds S&P Global Technology ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "sp-funds-s-p-world-ex-us-etf",
+      "symbol": "spwo",
+      "name": "SP Funds S&P World (ex-US) ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "sprott-funds-trust-sprott-junior-uranium-miners-etf",
+      "symbol": "urnj",
+      "name": "Sprott Funds Trust Sprott Junior Uranium Miners ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "sprott-nickel-miners-etf",
+      "symbol": "nikl",
+      "name": "Sprott Nickel Miners ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "sprott-uranium-miners-etf",
+      "symbol": "urnm",
+      "name": "Sprott Uranium Miners ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "state-street-blackstone-senior-loan-etf",
+      "symbol": "srln",
+      "name": "State Street Blackstone Senior Loan ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "state-street-consumer-staples-select-sector-spdr-etf",
+      "symbol": "xlp",
+      "name": "State Street Consumer Staples Select Sector SPDR ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "state-street-energy-select-sector-spdr-fund",
+      "symbol": "xle",
+      "name": "State Street Energy Select Sector SPDR Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "state-street-financial-select-sector-spdr-etf",
+      "symbol": "xlf",
+      "name": "State Street Financial Select Sector SPDR ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "state-street-industrial-select-sector-spdr-etf",
+      "symbol": "xli",
+      "name": "State Street Industrial Select Sector SPDR ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "state-street-spdr-dow-jones-industrial-average-etf-trust",
+      "symbol": "dia",
+      "name": "State Street SPDR Dow Jones Industrial Average ETF Trust",
+      "asset_type": "etf"
+    },
+    {
+      "id": "state-street-spdr-nuveen-ice-high-yield-municipal-bond-etf",
+      "symbol": "hymb",
+      "name": "State Street SPDR Nuveen ICE High Yield Municipal Bond ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "state-street-spdr-portfolio-s-p-500-etf",
+      "symbol": "spym",
+      "name": "State Street SPDR Portfolio S&P 500 ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "state-street-spdr-s-p-oil-gas-exploration-production-etf",
+      "symbol": "xop",
+      "name": "State Street SPDR S&P Oil & Gas Exploration & Production ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "state-street-technology-select-sector-spdr-etf",
+      "symbol": "xlk",
+      "name": "State Street Technology Select Sector SPDR ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "tema-memory-etf",
+      "symbol": "disk",
+      "name": "Tema Memory ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "tema-photonics-optical-etf",
+      "symbol": "lazr",
+      "name": "Tema Photonics & Optical ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "tema-space-innovators-etf",
+      "symbol": "nasa",
+      "name": "Tema Space Innovators ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "teucrium-wheat-fund",
+      "symbol": "weat",
+      "name": "Teucrium Wheat Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "tidal-trust-ii-defiance-oil-enhanced-options-income-etf",
+      "symbol": "usoy",
+      "name": "Tidal Trust II Defiance Oil Enhanced Options Income ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "tradr-2x-long-asts-daily-etf",
+      "symbol": "astx",
+      "name": "Tradr 2X Long ASTS Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "tradr-2x-long-ibm-daily-etf",
+      "symbol": "ibx",
+      "name": "Tradr 2X Long IBM Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "tradr-2x-long-sndk-daily-etf",
+      "symbol": "snxx",
+      "name": "Tradr 2X Long SNDK Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "tradr-2x-short-sndk-daily-etf",
+      "symbol": "sndq",
+      "name": "Tradr 2X Short SNDK Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "tradr-2x-short-spacex-daily-etf",
+      "symbol": "spcg",
+      "name": "Tradr 2X Short SpaceX Daily ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "t-rex-2x-inverse-crcl-daily-target-etf",
+      "symbol": "crcd",
+      "name": "T-REX 2X Inverse CRCL Daily Target ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "t-rex-2x-inverse-mstr-daily-target-etf",
+      "symbol": "mstz",
+      "name": "T-Rex 2X Inverse MSTR Daily Target ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "t-rex-2x-inverse-tesla-daily-target-etf",
+      "symbol": "tslz",
+      "name": "T-Rex 2x Inverse Tesla Daily Target ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "t-rex-2x-long-bmnr-daily-target-etf",
+      "symbol": "bmnu",
+      "name": "T-REX 2X Long BMNR Daily Target ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "t-rex-2x-long-mstr-daily-target-etf",
+      "symbol": "mstu",
+      "name": "T-Rex 2X Long MSTR Daily Target ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "t-rex-2x-long-sndk-daily-target-etf",
+      "symbol": "sndu",
+      "name": "T-REX 2X Long SNDK Daily Target ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "t-rowe-price-technology-etf",
+      "symbol": "tteq",
+      "name": "T Rowe Price Technology ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "united-states-oil-fund",
+      "symbol": "uso",
+      "name": "United States Oil Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "us-brent-oil-fund",
+      "symbol": "bno",
+      "name": "US Brent Oil Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "us-copper-index-fund",
+      "symbol": "cper",
+      "name": "US Copper Index Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "us-natural-gas-fund",
+      "symbol": "ung",
+      "name": "US Natural Gas Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "utilities-select-sector-spdr-fund",
+      "symbol": "xlu",
+      "name": "Utilities Select Sector SPDR Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "valkyrie-etf-trust-ii-coin-bitcoin-mining-etf",
+      "symbol": "wgmi",
+      "name": "Valkyrie ETF Trust II Coin Bitcoin Mining ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vaneck-agribusiness-etf",
+      "symbol": "moo",
+      "name": "VanEck Agribusiness ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vaneck-bitcoin-etf",
+      "symbol": "hodl",
+      "name": "VanEck Bitcoin ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vaneck-clo-etf",
+      "symbol": "cloi",
+      "name": "VanEck CLO ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vaneck-digital-transformation-etf",
+      "symbol": "dapp",
+      "name": "VanEck Digital Transformation ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vaneck-gold-miners-etf",
+      "symbol": "gdx",
+      "name": "VanEck Gold Miners ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vaneck-oil-services-etf",
+      "symbol": "oih",
+      "name": "VanEck Oil Services ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vaneck-rare-earth-and-strategic-metals-etf",
+      "symbol": "remx",
+      "name": "VanEck Rare Earth and Strategic Metals ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vaneck-semiconductor-etf",
+      "symbol": "smh",
+      "name": "VanEck Semiconductor ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vaneck-steel-etf",
+      "symbol": "slx",
+      "name": "VanEck Steel ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vaneck-uranium-and-nuclear",
+      "symbol": "nlr",
+      "name": "VanEck Uranium and Nuclear",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-dividend-appreciation-etf",
+      "symbol": "vig",
+      "name": "Vanguard Dividend Appreciation ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-energy-etf",
+      "symbol": "vde",
+      "name": "Vanguard Energy ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-ftse-emerging-markets-etf",
+      "symbol": "vwo",
+      "name": "Vanguard FTSE Emerging Markets ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-ftse-europe-etf",
+      "symbol": "vgk",
+      "name": "Vanguard FTSE Europe ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-growth-etf",
+      "symbol": "vug",
+      "name": "Vanguard Growth ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-high-dividend-yield-etf",
+      "symbol": "vym",
+      "name": "Vanguard High Dividend Yield ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-information-technology-etf",
+      "symbol": "vgt",
+      "name": "Vanguard Information Technology ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-real-estate-etf",
+      "symbol": "vnq",
+      "name": "Vanguard Real Estate ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-s-p-500-etf",
+      "symbol": "voo",
+      "name": "Vanguard S&P 500 ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-total-international-stock-etf",
+      "symbol": "vxus",
+      "name": "Vanguard Total International Stock ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-total-stock-market-etf",
+      "symbol": "vti",
+      "name": "Vanguard Total Stock Market ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-total-world",
+      "symbol": "vt",
+      "name": "Vanguard Total World",
+      "asset_type": "etf"
+    },
+    {
+      "id": "vanguard-value-etf",
+      "symbol": "vtv",
+      "name": "Vanguard Value ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "wisdomtree-bitcoin-fund",
+      "symbol": "btcw",
+      "name": "WisdomTree Bitcoin Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "wisdomtree-floating-rate-treasury-fund",
+      "symbol": "usfr",
+      "name": "WisdomTree Floating Rate Treasury Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "wisdomtree-us-quality-dividend-growth-fund",
+      "symbol": "dgrw",
+      "name": "WisdomTree US Quality Dividend Growth Fund",
+      "asset_type": "etf"
+    },
+    {
+      "id": "yieldmax-mstr-option-income-strategy-etf",
+      "symbol": "msty",
+      "name": "YieldMax MSTR Option Income Strategy ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "yieldmax-ultra-option-income-strategy-etf",
+      "symbol": "ulty",
+      "name": "YieldMax Ultra Option Income Strategy ETF",
+      "asset_type": "etf"
+    },
+    {
+      "id": "yieldmax-universe-fund-of-option-income-etfs",
+      "symbol": "ymax",
+      "name": "YieldMax Universe Fund of Option Income ETFs",
+      "asset_type": "etf"
+    }
+  ]
+}

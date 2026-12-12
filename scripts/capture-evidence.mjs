@@ -1,29 +1,26 @@
-// Captures real CMC responses for the endpoints AfterBell uses into evidence/live/.
-// Usage: CMC_API_KEY=... npm run evidence   (the key is sent only as a header and never written to disk)
+// Captures real CoinGecko responses for the endpoints AfterBell uses into evidence/live/.
+// Usage: node --env-file=.env.local scripts/capture-evidence.mjs   (the key is sent only as a header, never written to disk)
 import { mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 
-const key = process.env.CMC_API_KEY?.trim();
+const key = (process.env.COIN_GECKO_API_KEY || process.env.COINGECKO_API_KEY || "").trim();
 if (!key) {
-  console.error("Set CMC_API_KEY first.");
+  console.error("Set COIN_GECKO_API_KEY first.");
   process.exit(1);
 }
-const BASE = process.env.CMC_API_BASE_URL?.trim() || "https://pro-api.coinmarketcap.com";
+const BASE = process.env.COINGECKO_API_BASE_URL?.trim() || "https://pro-api.coingecko.com/api/v3";
+const TSLAX_SOLANA = "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB";
 
 const CALLS = [
-  ["rwa-map", "/v5/real-world-assets/map", { symbol: "TSLA,NVDA,GOLD,SPCX" }],
-  ["rwa-info", "/v5/real-world-assets/info", { symbol: "SPCX" }],
-  ["rwa-quotes-latest", "/v5/real-world-assets/quotes/latest", { symbol: "GOLD", convert: "USD" }],
-  ["rwa-assets-list", "/v5/real-world-assets/assets/list", { limit: "5" }],
-  ["rwa-issuers-list", "/v5/real-world-assets/issuers/list", { limit: "10" }],
-  ["rwa-issuer", "/v5/real-world-assets/issuers", { issuer_id: "6a2d54b697c45356b1a634f4" }],
-  ["crypto-info", "/v2/cryptocurrency/info", { id: "37004,28626", aux: "platform,logo" }],
-  ["global-metrics", "/v1/global-metrics/quotes/latest", {}],
-  ["fear-and-greed", "/v3/fear-and-greed/latest", {}],
-  ["altcoin-season", "/v1/altcoin-season-index/latest", {}],
-  // Round 2 (AfterBell): token price history for the Reopen Ledger, DEX depth for the exit check.
-  ["ohlcv-historical", "/v2/cryptocurrency/ohlcv/historical", { id: "37004", time_period: "hourly", interval: "6h", count: "20", convert: "USD" }],
-  ["dex-token-pools", "/v1/dex/token/pools", { platform: "solana", address: "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB" }],
+  ["rwas-list", "/rwas/list", { asset_type: "etf" }],
+  ["rwas-markets", "/rwas/markets", { asset_type: "stock", order: "market_cap_desc", per_page: "10", page: "1" }],
+  ["rwa-tesla", "/rwas/tesla", { tokens: "true", tokenized_market_data: "true" }],
+  ["rwas-issuers-list", "/rwas/issuers/list", {}],
+  ["rwa-issuer-xstocks", "/rwas/issuers/xstocks-ecosystem", {}],
+  ["coins-markets-tesla-tokens", "/coins/markets", { vs_currency: "usd", ids: "tesla-ondo-tokenized-stock,tesla-xstock", per_page: "250" }],
+  ["coin-market-chart-tslax", "/coins/tesla-xstock/market_chart", { vs_currency: "usd", days: "14" }],
+  ["solana-pools-tslax", `/onchain/networks/solana/tokens/${TSLAX_SOLANA}/pools`, { page: "1" }],
+  ["global", "/global", {}],
 ];
 
 const canonical = (v) =>
@@ -35,18 +32,18 @@ const canonical = (v) =>
 
 await mkdir("evidence/live", { recursive: true });
 for (const [name, path, params] of CALLS) {
-  const url = `${BASE}${path}${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ""}`;
-  const res = await fetch(url, { headers: { Accept: "application/json", "X-CMC_PRO_API_KEY": key } });
+  const qs = Object.keys(params).length ? `?${new URLSearchParams(params)}` : "";
+  const res = await fetch(`${BASE}${path}${qs}`, { headers: { Accept: "application/json", "x-cg-pro-api-key": key } });
   const body = await res.json().catch(() => null);
   const out = {
-    _note: "LIVE CMC RESPONSE captured by scripts/capture-evidence.mjs. API key omitted.",
-    request: `GET ${path}${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ""}`,
+    _note: "LIVE CoinGecko Pro API response captured by scripts/capture-evidence.mjs. API key omitted.",
+    request: `GET ${path}${qs}`,
     httpStatus: res.status,
     capturedAt: new Date().toISOString(),
     sha256: body ? createHash("sha256").update(canonical(body)).digest("hex") : null,
     response: body,
   };
   await writeFile(`evidence/live/${name}.json`, JSON.stringify(out, null, 2));
-  console.log(`${res.status} ${path} → evidence/live/${name}.json (credits: ${body?.status?.credit_count ?? "?"})`);
-  if (res.status !== 200 || Number(body?.status?.error_code ?? 0) !== 0) process.exitCode = 1;
+  console.log(`${res.status} ${path} → evidence/live/${name}.json`);
+  if (res.status !== 200) process.exitCode = 1;
 }

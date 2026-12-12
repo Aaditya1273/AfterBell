@@ -2,7 +2,7 @@
   "name": "afterbell",
   "version": "1.0.0",
   "private": true,
-  "description": "PULSE — the verification layer for tokenized markets. RWA Passports and data receipts built on the CoinMarketCap API.",
+  "description": "AfterBell: a pre-trade check for tokenized stocks on Solana, built on the CoinGecko API.",
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
@@ -10,12 +10,13 @@
     "start": "next start",
     "lint": "eslint . && tsc --noEmit",
     "test": "vitest run",
-    "evidence": "node scripts/capture-evidence.mjs",
+    "evidence": "node --env-file=.env.local scripts/capture-evidence.mjs",
     "mcp": "node mcp/server.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "coverage": "node --env-file=.env.local scripts/build-coverage.mjs"
   },
   "engines": {
     "node": ">=20"
