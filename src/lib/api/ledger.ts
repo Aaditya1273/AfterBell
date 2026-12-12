@@ -109,7 +109,7 @@ export async function getLedgerBasket(): Promise<LedgerBasket & { builtAt: strin
 export async function buildLedgerBasket(size = 6): Promise<LedgerBasket> {
   const empty = { tokens: 0, weekendWindows: 0, weekendPremiumBps: null, weekendAbsErrorBps: null, beatCloseRate: null };
   if (!hasCgKey()) return { live: false, assets: [], headline: empty, byIssuer: [], generatedAt: new Date().toISOString() };
-  const list = await listRwas({ assetType: "stock", limit: size });
+  const list = await listRwas({ assetType: "stock", limit: size, revalidate: 0 });
   const ids = [...new Set([...list.rows.map((r) => r.rwaId), ...ALWAYS_GRADED])];
   const byId = await tokensFor(ids);
   const assets = (

@@ -66,16 +66,16 @@ export async function getIssuer(issuerId: string): Promise<{ mode: DataMode; dat
 
 /* ------------------------------------------------------------- passport */
 
-async function fetchDetail(rwaId: string) {
+async function fetchDetail(rwaId: string, revalidate = 60) {
   assertId(rwaId, "/rwas/{id}");
-  return cgGet<CgRwaDetail>(RWA.detail(rwaId), { tokens: "true", tokenized_market_data: "true" }, { revalidate: 60 });
+  return cgGet<CgRwaDetail>(RWA.detail(rwaId), { tokens: "true", tokenized_market_data: "true" }, { revalidate });
 }
 
 /** Prices, market caps and logos of many tokens in one call (sorted IDs, so the cache key is stable). */
-async function fetchTokenMarkets(coinIds: string[]) {
+async function fetchTokenMarkets(coinIds: string[], revalidate = 60) {
   if (!coinIds.length) return null;
   const ids = [...new Set(coinIds)].sort().slice(0, 250).join(",");
-  return cgGet<CgCoinMarket[]>(RWA.coinMarkets, { vs_currency: "usd", ids, per_page: "250" }, { revalidate: 60 });
+  return cgGet<CgCoinMarket[]>(RWA.coinMarkets, { vs_currency: "usd", ids, per_page: "250" }, { revalidate });
 }
 
 /**
@@ -128,11 +128,11 @@ export async function getPassport(rwaId: string): Promise<Passport> {
 
 /* ----------------------------------------------------------------- lists */
 
-export async function listRwas(opts: { currency?: string; assetType?: string; limit?: number }): Promise<{ mode: DataMode; rows: RwaListRow[]; currency: string; meta: ResponseMeta }> {
+export async function listRwas(opts: { currency?: string; assetType?: string; limit?: number; revalidate?: number }): Promise<{ mode: DataMode; rows: RwaListRow[]; currency: string; meta: ResponseMeta }> {
   const r = await cgGet<CgRwaMarketItem[]>(
     RWA.markets,
     { asset_type: opts.assetType, order: "market_cap_desc", per_page: String(opts.limit ?? 100), page: "1" },
-    { revalidate: 120 }
+    { revalidate: opts.revalidate ?? 120 }
   );
   return { mode: "live", rows: r.data.map((x, i) => normalizeListRow(x, opts.assetType ? null : i + 1)), currency: "USD", meta: r.meta };
 }
@@ -150,9 +150,12 @@ export async function getProfile(rwaId: string) {
   return { mode: "live" as DataMode, profile: normalizeProfile(d.data), meta: d.meta };
 }
 
-/** Tokens (priced, with contracts) for several assets: one detail call each, one batched price call. For the ledger basket. */
+/**
+ * Tokens (priced, with contracts) for several assets: one detail call each, one batched price call. For the ledger basket,
+ * which runs once per scheduled build: it skips the data cache, because on Workers every cache read and write is a subrequest too.
+ */
 export async function tokensFor(rwaIds: string[]): Promise<Map<string, { symbol: string; name: string; tokens: Passport["tokens"] }>> {
-  const details = (await Promise.allSettled(rwaIds.map(fetchDetail))).flatMap((s) => (s.status === "fulfilled" ? [s.value.data] : []));
-  const markets = await fetchTokenMarkets(details.flatMap((d) => (d.tokens ?? []).map((t) => t.id))).catch(() => null);
+  const details = (await Promise.allSettled(rwaIds.map((id) => fetchDetail(id, 0)))).flatMap((s) => (s.status === "fulfilled" ? [s.value.data] : []));
+  const markets = await fetchTokenMarkets(details.flatMap((d) => (d.tokens ?? []).map((t) => t.id)), 0).catch(() => null);
   return new Map(details.map((d) => [d.id, { symbol: d.symbol.toUpperCase(), name: d.name, tokens: normalizeTokens(d, markets) }]));
 }
