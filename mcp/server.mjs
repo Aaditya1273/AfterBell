@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+// PULSE AfterBell MCP server (stdio). Thin client over a PULSE deployment's
+// HTTP API, so the CMC key stays on that server and never reaches the agent.
+//
+//   PULSE_URL=https://pulse.zen-web.workers.dev node mcp/server.mjs
+//
+// Claude Code: claude mcp add pulse -- node /path/to/PULSE/mcp/server.mjs
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+
+const BASE = (process.env.PULSE_URL || "https://pulse.zen-web.workers.dev").replace(/\/$/, "");
+
+async function get(path, params = {}) {
+  const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v != null && v !== "").map(([k, v]) => [k, String(v)]));
+  const res = await fetch(`${BASE}${path}${q.size ? `?${q}` : ""}`, { signal: AbortSignal.timeout(30_000) });
+  const body = await res.json().catch(() => ({ error: { title: `HTTP ${res.status}` } }));
+  if (!res.ok) throw new Error(body?.error?.title ? `${body.error.title}${body.error.detail ? `: ${body.error.detail}` : ""}` : `HTTP ${res.status}`);
+  return body;
+}
+
+const text = (obj) => ({ content: [{ type: "text", text: JSON.stringify(obj, null, 2) }] });
+const fail = (e) => ({ isError: true, content: [{ type: "text", text: String(e?.message ?? e) }] });
+
+async function resolveRwa({ rwa_id, symbol }) {
+  if (rwa_id) return rwa_id;
+  if (!symbol) throw new Error("Pass rwa_id or symbol");
+  const { results } = await get("/api/rwa/map", { q: symbol });
+  const hit = results.find((r) => r.symbol.toUpperCase() === symbol.toUpperCase()) ?? results[0];
+  if (!hit) throw new Error(`No RWA found for ${symbol}`);
+  return hit.rwaId;
+}
+
+const server = new McpServer({ name: "pulse-afterbell", version: "1.0.0" });
+const asset = { rwa_id: z.number().int().positive().optional().describe("CMC rwa_id, e.g. 14 for Tesla"), symbol: z.string().max(15).optional().describe("Ticker, e.g. TSLA") };
+
+server.registerTool(
+  "pre_trade_check",
+  {
+    title: "AfterBell pre-trade check",
+    description:
+      "Before buying or selling a tokenized stock: is this token's price real right now (US market session, listed-share reference), can the order fill at this size (depth of the deepest DEX pools), is a sibling wrapper better, and what does the token legally represent. Returns a verdict (FAIR_NOW, WAIT_FOR_THE_BELL, SWITCH_WRAPPER, CANT_EXIT_AT_SIZE, NOT_WHAT_THE_NAME_SAYS, OFF_FAIR_NOW, NO_PRICE) with evidence rows and data receipts. A price check, not advice.",
+    inputSchema: {
+      ...asset,
+      side: z.enum(["buy", "sell"]).default("buy"),
+      size_usd: z.number().positive().max(10_000_000).default(1000),
+      crypto_id: z.number().int().optional().describe("Specific token representation; default is the largest priced one"),
+      region: z.enum(["US", "CA", "UK", "EU", "CH", "AU", "SG", "OTHER"]).optional().describe("Holder's region, for the issuer door check"),
+    },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  async (a) => {
+    try {
+      const rwa_id = await resolveRwa(a);
+      return text(await get("/api/check", { rwa_id, side: a.side, size: a.size_usd, crypto_id: a.crypto_id, region: a.region }));
+    } catch (e) {
+      return fail(e);
+    }
+  }
+);
+
+server.registerTool(
+  "market_session",
+  {
+    title: "Is the door open?",
+    description: "US cash-market session right now (regular, pre, after, overnight, weekend, holiday), with the next open and last close. Tokenized stock prices are only validated while the regular session is open.",
+    annotations: { readOnlyHint: true },
+  },
+  async () => {
+    try {
+      return text(await get("/api/session"));
+    } catch (e) {
+      return fail(e);
+    }
+  }
+);
+
+server.registerTool(
+  "door_status",
+  {
+    title: "Issuer door",
+    description: "How a tokenized stock issuer lets holders mint/redeem, what the token legally is (SEC custodial vs synthetic), shareholder rights, minimums and who is excluded. Sourced to issuer documents and dated. Omit issuer to list all.",
+    inputSchema: { issuer: z.string().max(60).optional().describe("e.g. Ondo, xStocks, Backed, Robinhood, Dinari"), region: z.enum(["US", "CA", "UK", "EU", "CH", "AU", "SG", "OTHER"]).optional() },
+    annotations: { readOnlyHint: true },
+  },
+  async (a) => {
+    try {
+      return text(await get("/api/doors", a));
+    } catch (e) {
+      return fail(e);
+    }
+  }
+);
+
+server.registerTool(
+  "reopen_grade",
+  {
+    title: "Reopen Ledger",
+    description:
+      "How well each token of an asset predicted the US reopen over the last 90 days: every closed-market window graded against the next session open (median premium in bps, miss, and how often the token beat the last close). Omit the asset for the headline basket across top stock RWAs.",
+    inputSchema: asset,
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  async (a) => {
+    try {
+      return text(a.rwa_id || a.symbol ? await get("/api/ledger", { rwa_id: await resolveRwa(a) }) : await get("/api/ledger"));
+    } catch (e) {
+      return fail(e);
+    }
+  }
+);
+
+await server.connect(new StdioServerTransport());

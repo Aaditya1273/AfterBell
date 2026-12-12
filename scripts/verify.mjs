@@ -1,0 +1,74 @@
+// One command for judges and AI graders: checks the live deployment and the
+// saved evidence, and recomputes receipt hashes independently of PULSE's code.
+//   npm run verify                  (defaults to the live site)
+//   PULSE_URL=http://localhost:3000 npm run verify
+import { createHash } from "node:crypto";
+import { readdir, readFile } from "node:fs/promises";
+
+const BASE = (process.env.PULSE_URL || "https://pulse.zen-web.workers.dev").replace(/\/$/, "");
+// Same canonical form as src/lib/receipt.ts, written out again on purpose: an independent check.
+const canonical = (v) =>
+  v === null || typeof v !== "object"
+    ? JSON.stringify(v) ?? "null"
+    : Array.isArray(v)
+      ? `[${v.map(canonical).join(",")}]`
+      : `{${Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`;
+const sha256 = (v) => createHash("sha256").update(canonical(v)).digest("hex");
+const get = async (path) => {
+  const r = await fetch(BASE + path, { signal: AbortSignal.timeout(60_000) });
+  const text = await r.text();
+  let json = null;
+  try { json = JSON.parse(text); } catch { /* text routes */ }
+  return { status: r.status, json, text };
+};
+
+const results = [];
+const check = async (name, fn) => {
+  try { results.push([await fn() ? "PASS" : "FAIL", name, ""]); }
+  catch (e) { results.push(["FAIL", name, String(e.message ?? e).slice(0, 120)]); }
+};
+
+await check("Health: snapshots meet their freshness target (/api/health)", async () => {
+  const h = await get("/api/health");
+  return h.status === 200 && h.json.ok === true;
+});
+await check("AfterBell returns a verdict with receipts (/api/check, Tesla)", async () => {
+  const c = await get("/api/check?rwa_id=14&side=buy&size=1000");
+  return c.status === 200 && typeof c.json.verdict?.code === "string" && c.json.receipts?.tokenPrice?.responseHash?.length === 64;
+});
+await check("A live receipt's SHA-256 recomputes here (/api/evidence)", async () => {
+  const e = await get("/api/evidence?endpoint=/v3/fear-and-greed/latest");
+  return e.status === 200 && sha256(e.json.response) === e.json.responseHash;
+});
+await check("Live depth receipt: response hash reproduces and its value is what its field says", async () => {
+  const c = await get("/api/check?rwa_id=14&side=buy&size=1000");
+  const r = c.json.receipts?.depth;
+  if (!r) throw new Error("no depth receipt in this check");
+  const q = new URLSearchParams({ endpoint: r.endpoint, params: new URLSearchParams(r.params).toString(), hash: r.responseHash });
+  const e = await get(`/api/evidence?${q}`);
+  if (!(e.status === 200 && e.json.matches === true && sha256(e.json.response) === r.responseHash)) return false;
+  // The receipt's value must be what its field says, read from that response (e.g. "data[4].liqUsd + data[5].liqUsd").
+  const read = (path) => path.match(/[^.[\]]+/g).reduce((o, k) => o?.[k], e.json.response);
+  const sum = r.field.split(" + ").reduce((n, f) => n + Number(read(f)), 0);
+  return Math.abs(sum - r.value) < 0.01;
+});
+await check("Reopen Ledger has graded windows (/api/ledger)", async () => {
+  const l = await get("/api/ledger");
+  return l.status === 200 && l.json.live && l.json.headline.weekendWindows > 0;
+});
+await check("Agent docs are served (/llms.txt, /openapi.json)", async () => {
+  const [t, o] = await Promise.all([get("/llms.txt"), get("/openapi.json")]);
+  return t.status === 200 && /^# .*PULSE/.test(t.text) && o.status === 200 && o.json.openapi?.startsWith("3.1");
+});
+for (const f of (await readdir("evidence/live")).filter((f) => f.endsWith(".json"))) {
+  const j = JSON.parse(await readFile(`evidence/live/${f}`, "utf8"));
+  if (!j.sha256) continue;
+  await check(`Saved evidence file's hash recomputes: evidence/live/${f}`, async () => sha256(j.response) === j.sha256);
+}
+
+const width = Math.max(...results.map((r) => r[1].length));
+console.log(`\nPULSE verify against ${BASE}\n`);
+for (const [s, n, why] of results) console.log(`${s === "PASS" ? "✓" : "✗"} ${s}  ${n.padEnd(width)}  ${why}`);
+const failed = results.filter((r) => r[0] === "FAIL").length;
+console.log(`\n${results.length - failed}/${results.length} passed\n`);
+process.exit(failed ? 1 : 0);

@@ -1,0 +1,66 @@
+{
+  "_note": "LIVE CMC RESPONSE captured by scripts/capture-evidence.mjs. API key omitted.",
+  "request": "GET /v5/real-world-assets/map?symbol=TSLA%2CNVDA%2CGOLD%2CSPCX",
+  "httpStatus": 200,
+  "capturedAt": "2026-09-30T19:14:34.298Z",
+  "sha256": "f5da96c9a28949eb8bd5ce0d472a80550aaae6bd7209c54caad739de5f8458bc",
+  "response": {
+    "data": {
+      "rwa_assets": [
+        {
+          "name": "Gold",
+          "symbol": "GOLD",
+          "slug": "gold",
+          "rwa_id": 1,
+          "asset_type": "commodity",
+          "rwa_rank": 1,
+          "has_tokens": true,
+          "first_historical_data": "2009-09-27T00:00:00.000Z",
+          "last_historical_data": "2026-09-30T19:12:00.000Z"
+        },
+        {
+          "name": "Nvidia Corp",
+          "symbol": "NVDA",
+          "slug": "nvidia",
+          "rwa_id": 2,
+          "asset_type": "stock",
+          "rwa_rank": 2,
+          "has_tokens": true,
+          "first_historical_data": "2003-09-07T04:00:00.000Z",
+          "last_historical_data": "2026-09-30T19:12:00.000Z"
+        },
+        {
+          "name": "SpaceX",
+          "symbol": "SPCX",
+          "slug": "spacex",
+          "rwa_id": 9,
+          "asset_type": "stock",
+          "rwa_rank": 9,
+          "has_tokens": true,
+          "first_historical_data": "2020-12-13T05:00:00.000Z",
+          "last_historical_data": "2026-09-30T19:05:00.000Z"
+        },
+        {
+          "name": "Tesla, Inc.",
+          "symbol": "TSLA",
+          "slug": "tesla",
+          "rwa_id": 14,
+          "asset_type": "stock",
+          "rwa_rank": 12,
+          "has_tokens": true,
+          "first_historical_data": "2010-06-27T04:00:00.000Z",
+          "last_historical_data": "2026-09-30T19:12:00.000Z"
+        }
+      ],
+      "total_size": 4,
+      "has_more": false
+    },
+    "status": {
+      "timestamp": "2026-09-30T19:14:34.094Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 1,
+      "credit_count": 0
+    }
+  }
+}

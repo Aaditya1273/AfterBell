@@ -1,0 +1,41 @@
+{
+  "_note": "LIVE CMC RESPONSE captured by scripts/capture-evidence.mjs. API key omitted.",
+  "request": "GET /v5/real-world-assets/info?symbol=SPCX",
+  "httpStatus": 200,
+  "capturedAt": "2026-09-30T19:14:34.965Z",
+  "sha256": "ff2b36cd16cdc1cae91e0183335d419c3bca4c9cfb9414b9cce4855527a62061",
+  "response": {
+    "data": {
+      "rwa_assets": [
+        {
+          "name": "SpaceX",
+          "symbol": "SPCX",
+          "slug": "spacex",
+          "website": "https://www.spacex.com/",
+          "employees": 10088,
+          "founded": "2002-03-14",
+          "industry": "Guided Missiles & Space Vehicles & Parts",
+          "cik": null,
+          "about": {
+            "description": null,
+            "logo": null,
+            "website": "https://www.spacex.com/",
+            "date_added": "2026-04-29T07:39:00.000Z"
+          },
+          "rwa_id": 9,
+          "asset_type": "stock",
+          "rwa_rank": 9,
+          "has_tokens": true,
+          "primary_exchange": null
+        }
+      ]
+    },
+    "status": {
+      "timestamp": "2026-09-30T19:14:34.854Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 3,
+      "credit_count": 1
+    }
+  }
+}

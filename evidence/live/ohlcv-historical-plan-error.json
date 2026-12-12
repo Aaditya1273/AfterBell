@@ -1,0 +1,15 @@
+{
+  "_note": "LIVE response from the deployed PULSE /api/evidence route for an OHLCV history call on the configured CMC plan. CMC's error_message is passed through; PULSE falls back to /v1/k-line/candles.",
+  "request": "GET /v2/cryptocurrency/ohlcv/historical?id=37004&time_period=hourly&interval=6h&count=20&convert=USD",
+  "httpStatus": 502,
+  "capturedAt": "2026-12-07T13:46:11.306Z",
+  "response": {
+    "error": {
+      "kind": "forbidden",
+      "title": "Not available on this CMC plan",
+      "detail": "This endpoint is not included in the configured API plan.",
+      "message": "Your API Key subscription plan doesn't support this endpoint.",
+      "endpoint": "/v2/cryptocurrency/ohlcv/historical"
+    }
+  }
+}

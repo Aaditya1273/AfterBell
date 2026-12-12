@@ -1,0 +1,547 @@
+{
+  "_note": "LIVE CMC RESPONSE (keyless /public-api) fetched through the deployed PULSE /api/evidence route. sha256 = PULSE canonical-JSON hash of `response`.",
+  "request": "GET /v1/dex/token/pools?platform=solana&address=XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+  "httpStatus": 200,
+  "capturedAt": "2026-11-29T09:20:00.000Z",
+  "sha256": "2b319bef0e4616bfdf81d20d044c6211406a64ae8d5e1af8a0e962af9ba6d17d",
+  "response": {
+    "data": [
+      {
+        "addr": "d6055c4b565b42d5ac150b92a54549acfb00e2c2793c",
+        "v24": "9807.481076044481872439",
+        "t0": {
+          "addr": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+          "n": "USD Coin",
+          "sym": "USDC",
+          "liqUsd": "0"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liqUsd": "0"
+        },
+        "bidx": 1,
+        "fa": "61DFfeTKM7trxYcPQCM78bJ794ddZprZpAwAnLiwTpYH",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "69706cbf5d2f816be3de7abfb11f174b8d151cc8b169",
+        "v24": "0",
+        "t0": {
+          "addr": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37013.png",
+          "n": "Alphabet xStock",
+          "sym": "GOOGLx",
+          "liqUsd": "0"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liqUsd": "0"
+        },
+        "bidx": 0,
+        "fa": "61DFfeTKM7trxYcPQCM78bJ794ddZprZpAwAnLiwTpYH",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "47c68df1abd713389e0c6e86bd6d2e36799d4f6351fe",
+        "v24": "0",
+        "t0": {
+          "addr": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/825.png",
+          "n": "USDT",
+          "sym": "USDT",
+          "liqUsd": "0"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liqUsd": "0"
+        },
+        "bidx": 1,
+        "fa": "61DFfeTKM7trxYcPQCM78bJ794ddZprZpAwAnLiwTpYH",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "v24": "286290.913900255309518344",
+        "pubAt": "1770810191000",
+        "t0": {
+          "addr": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+          "n": "USD Coin",
+          "sym": "USDC",
+          "liq": "1206631.389483",
+          "liqUsd": "1206452.294692124703299185"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "2907.1187681",
+          "liqUsd": "1158473.180841681534805959"
+        },
+        "bidx": 1,
+        "exid": 10557,
+        "exn": "Raydium (CLMM)",
+        "liqUsd": "2364925.475533806238105143",
+        "fa": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "HHQUnUbmWLrYzkscDY1C3deEFbGtiGBGoHjpANogmvum",
+        "v24": "3603.867589105474929897",
+        "t0": {
+          "addr": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+          "n": "USD Coin",
+          "sym": "USDC",
+          "liq": "107944.957749",
+          "liqUsd": "107933.851535614164354714"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "597.83658129",
+          "liqUsd": "239436.267125721653339958"
+        },
+        "bidx": 1,
+        "exid": 10557,
+        "exn": "Raydium (CLMM)",
+        "liqUsd": "347370.118661335817694672",
+        "fa": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "6FQQyf7UcyU86TZC1cmAcfC4a18SJyDggEKtQfTJWmfs",
+        "v24": "1718.694516496930737342",
+        "t0": {
+          "addr": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+          "n": "USD Coin",
+          "sym": "USDC",
+          "liq": "85395.251783",
+          "liqUsd": "85391.656516752191070614"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "280.19876264",
+          "liqUsd": "111722.781074184966139542"
+        },
+        "bidx": 1,
+        "exid": 33200,
+        "exn": "Byreal",
+        "liqUsd": "197114.437590937157210156",
+        "fa": "REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "9p7abUFv31ycgu9kckvnoqMMvBy67dqTDM2m6HP9xokN",
+        "v24": "167699.361779971452726202",
+        "t0": {
+          "addr": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/3408.png",
+          "n": "USD Coin",
+          "sym": "USDC",
+          "liq": "28867.099713",
+          "liqUsd": "28862.815101119903613023"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "120.2864312",
+          "liqUsd": "47950.55739540133425964"
+        },
+        "bidx": 1,
+        "exid": 1426,
+        "exn": "Orca",
+        "liqUsd": "76813.372496521237872662",
+        "fa": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "8k2c9Kiavx5pbWc2dmzhL7vFp11sLgMcKFfSueq8haAh",
+        "v24": "18980.788794140909388323",
+        "pubAt": "1793157783000",
+        "t0": {
+          "addr": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+          "lg": "https://ipfs.sintral.me/cdn-cgi/image/width=480,quality=100,format=webp/url/https%3A%2F%2Fbackpack.exchange%2Fapi%2Fstock-logo%2FTSLA",
+          "n": "Tesla - Backpack Securities",
+          "sym": "TSLA",
+          "liq": "37.336553",
+          "liqUsd": "14914.059789004932253955"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "127.35835162",
+          "liqUsd": "50817.800022976067931038"
+        },
+        "bidx": 0,
+        "exid": 9882,
+        "exn": "Meteora DLMM",
+        "liqUsd": "65731.859811981000184992",
+        "fa": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "CKmjDiqBCRqR8xk5FjnFiQXuCFsGchiLv9YwYVnE5RJ8",
+        "v24": "52370.295515357811952228",
+        "t0": {
+          "addr": "So11111111111111111111111111111111111111112",
+          "lg": "https://dex-static.sintral.io/token-logo/16/So11111111111111111111111111111111111111112/1766048405124.jpeg",
+          "n": "Wrapped SOL",
+          "sym": "wSOL",
+          "liq": "588.817469702",
+          "liqUsd": "41149.448197259285670961"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "13.82653185",
+          "liqUsd": "5506.003315101114166004"
+        },
+        "bidx": 1,
+        "exid": 10557,
+        "exn": "Raydium (CLMM)",
+        "liqUsd": "46655.451512360399836965",
+        "fa": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "2PKK3Ta1YLAY3Ce1MorU9MGaZSMrqKxcJoeb7RxtZu57",
+        "v24": "1305.713243686905191536",
+        "pubAt": "1794783526000",
+        "t0": {
+          "addr": "EBM6Qa4yJzpyS7xfJueYfMgELRJGWUeaqomWe47Jpump",
+          "lg": "https://bin.bnbstatic.com/images/web3-data/public/token/logos/451F31F9655F13CC98104B36D802411A.webp",
+          "n": "Optimus",
+          "sym": "OPTIMUS",
+          "liq": "121657739.851595",
+          "liqUsd": "16877.995817073314659985"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "36.74474519",
+          "liqUsd": "14714.204481405001265039"
+        },
+        "bidx": 0,
+        "exid": 12062,
+        "exn": "PumpSwap",
+        "liqUsd": "31592.200298478315925023",
+        "fa": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "7JVrD4fNU1ZqHHdWAq4hU7F3kDfeU4SzvjwMxa1qrmp1",
+        "v24": "0",
+        "pubAt": "1795144595000",
+        "t0": {
+          "addr": "J4MWnwGM4dZJsVrdygJL4q6TPVvARwS4ffnCPCm9pump",
+          "lg": "https://bin.bnbstatic.com/images/web3-data/public/token/logos/C42D5004798E9130D637E4D545B0163A.jpg",
+          "n": "Cogecoin",
+          "sym": "Coge",
+          "liq": "207865530.160178",
+          "liqUsd": "9810.386752109394919695"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "26.52717834",
+          "liqUsd": "9810.386752109394919695"
+        },
+        "bidx": 0,
+        "exid": 10979,
+        "exn": "pump.fun",
+        "liqUsd": "19620.77350421878983939",
+        "fa": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "top": true,
+        "mi": true
+      },
+      {
+        "addr": "EYF6xVtA8EGqjFdx5bgc3i6jMmyr8t6rXMTyqbyvKaW3",
+        "v24": "0",
+        "t0": {
+          "addr": "So11111111111111111111111111111111111111112",
+          "lg": "https://dex-static.sintral.io/token-logo/16/So11111111111111111111111111111111111111112/1766048405124.jpeg",
+          "n": "Wrapped SOL",
+          "sym": "wSOL",
+          "liq": "255.912486792",
+          "liqUsd": "17856.158879534003728017"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "0.63873436",
+          "liqUsd": "237.139612017680817309"
+        },
+        "bidx": 1,
+        "exid": 32230,
+        "exn": "PancakeSwap (Solana)",
+        "liqUsd": "18093.298491551684545326",
+        "fa": "HpNfyc2Saw7RKkQd8nEL4khUcuPhQ7WwY1B2qjx8jxFq",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "26UY4D6pBHgxYdPWuBP3sfyc4jJf6qQjPDxCJPhtUx3H",
+        "v24": "2676.300977409846948067",
+        "t0": {
+          "addr": "So11111111111111111111111111111111111111112",
+          "lg": "https://dex-static.sintral.io/token-logo/16/So11111111111111111111111111111111111111112/1766048405124.jpeg",
+          "n": "Wrapped SOL",
+          "sym": "wSOL",
+          "liq": "160.043445682",
+          "liqUsd": "11229.16955956359410944"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "7.57312593",
+          "liqUsd": "3052.291290470860693956"
+        },
+        "bidx": 1,
+        "exid": 1426,
+        "exn": "Orca",
+        "liqUsd": "14281.460850034454803396",
+        "fa": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+        "top": true,
+        "mi": false
+      },
+      {
+        "addr": "Go4kbSLdnF45FZniEvr839zVzwJZUUB765Zhs47ZM8U9",
+        "v24": "0",
+        "pubAt": "1790657958000",
+        "t0": {
+          "addr": "7KRkpz1dWtvofPY6m9hbHNdb1mP7tPoNb2NnYYzGYcAL",
+          "lg": "https://bin.bnbstatic.com/images/web3-data/public/token/logos/9B3DB52B4D3DF7BA4B9E5DF48D80D97C.jpg",
+          "n": "Model Inu",
+          "sym": "MI",
+          "liq": "387425886.722794",
+          "liqUsd": "19439.360433907326374088"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "54.49884187",
+          "liqUsd": "19439.360433907326374088"
+        },
+        "bidx": 0,
+        "exid": 12590,
+        "exn": "Raydium LaunchLab",
+        "liqUsd": "38878.720867814652748176",
+        "fa": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+        "mi": true
+      },
+      {
+        "addr": "6SoivfareVZN7KDzaoK8zBJECtR4xADJhvCyUgMGboj3",
+        "v24": "0",
+        "pubAt": "1788982920000",
+        "t0": {
+          "addr": "HMJBxGMwoCZvyrDgSANEZxwvKeyDBUkQZxQ6aWeQpump",
+          "lg": "https://bin.bnbstatic.com/images/web3-data/public/token/logos/618003556A9FA26EBBA9C2F8EA3BB50A.webp",
+          "n": "elon coin",
+          "sym": "elon",
+          "liq": "206900000",
+          "liqUsd": "12176.211175577286741419"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "33.03301139",
+          "liqUsd": "12176.211175577286741419"
+        },
+        "bidx": 0,
+        "exid": 10979,
+        "exn": "pump.fun",
+        "liqUsd": "24352.422351154573482837",
+        "fa": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "mi": true
+      },
+      {
+        "addr": "4T6kh7YJiz2i3vMzd85ABcNXZKd1ANSRHtU8wgpdtcr2",
+        "v24": "0",
+        "pubAt": "1788983584000",
+        "t0": {
+          "addr": "Bi94UzQPsKKvJHVkSgkq6sK2FwSetCT6EedgSmqfpump",
+          "lg": "https://bin.bnbstatic.com/images/web3-data/public/token/logos/5786718601CF9CF5892C83676599FA41.webp",
+          "n": "Elon Coin",
+          "sym": "ELON",
+          "liq": "206900000",
+          "liqUsd": "12157.20620997458780365"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "33.03301781",
+          "liqUsd": "12157.20620997458780365"
+        },
+        "bidx": 0,
+        "exid": 10979,
+        "exn": "pump.fun",
+        "liqUsd": "24314.4124199491756073",
+        "fa": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "mi": true
+      },
+      {
+        "addr": "4kxrMSvtrohFnVJ7faeLGzJTA9Nw5MA42bQJuchXJtxq",
+        "v24": "0",
+        "pubAt": "1788992959000",
+        "t0": {
+          "addr": "4KSuDdkgbpAHqF9wAknwibRsLeGq2NR6kJdw6VVkpump",
+          "lg": "https://bin.bnbstatic.com/images/web3-data/public/token/logos/",
+          "n": "Elons Short Shorts",
+          "sym": "SEXY",
+          "liq": "206900000",
+          "liqUsd": "12106.138369924163639067"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "33.03301181",
+          "liqUsd": "12106.138369924163639067"
+        },
+        "bidx": 0,
+        "exid": 10979,
+        "exn": "pump.fun",
+        "liqUsd": "24212.276739848327278133",
+        "fa": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "mi": true
+      },
+      {
+        "addr": "4sTFUtZ6js9SWqvzGF6hNowV4yQGKozH7hjDftHfZViG",
+        "v24": "0",
+        "pubAt": "1789238278000",
+        "t0": {
+          "addr": "HxKqU1V7L8jUfMwuScDMtww3Ex2TPWL7zYmFuCJ4Zvki",
+          "lg": "https://bin.bnbstatic.com/images/web3-data/public/token/logos/D3E4B0BF89EA54F18020F62804B09DD9.png",
+          "n": "flying tesla roadster",
+          "sym": "FTR",
+          "liq": "206900000",
+          "liqUsd": "12104.276857736387871844"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "33.03301664",
+          "liqUsd": "12104.276857736387871844"
+        },
+        "bidx": 0,
+        "exid": 10979,
+        "exn": "pump.fun",
+        "liqUsd": "24208.553715472775743688",
+        "fa": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "mi": true
+      },
+      {
+        "addr": "4Ep3RzzVtLkNPToA6mLBS2uVUMXcJ5Gf1ThPa4jpxxpo",
+        "v24": "0",
+        "pubAt": "1789284695000",
+        "t0": {
+          "addr": "2dv3wbMjaUuLiAsZcZaeCcRvuaHevpHetd9Bdjy3pump",
+          "lg": "https://bin.bnbstatic.com/images/web3-data/public/token/logos/147FD7933412236276EFE975C338D223.jpg",
+          "n": "gigalon",
+          "sym": "gigalon",
+          "liq": "206900000",
+          "liqUsd": "12085.239037219583404777"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "33.03303505",
+          "liqUsd": "12085.239037219583404777"
+        },
+        "bidx": 0,
+        "exid": 10979,
+        "exn": "pump.fun",
+        "liqUsd": "24170.478074439166809554",
+        "fa": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "mi": true
+      },
+      {
+        "addr": "93hbEGCTQtC7i3TTwZhP1bfmJXDDG51bHkQhKRADWPXq",
+        "v24": "0",
+        "pubAt": "1789346960000",
+        "t0": {
+          "addr": "5xfewRfH9Keor8VaHcXsXebXnXVtr9qp7zAxGtE8u7mk",
+          "lg": "https://bin.bnbstatic.com/images/web3-data/public/token/logos/29D5A49E3EE2E4B8CAC912CF27EB10D4.webp",
+          "n": "The Panic Monster",
+          "sym": "BorgoBot",
+          "liq": "206900000",
+          "liqUsd": "11908.611601544400686966"
+        },
+        "t1": {
+          "addr": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "lg": "https://s2.coinmarketcap.com/static/img/coins/64x64/37004.png",
+          "n": "Tesla xStock",
+          "sym": "TSLAx",
+          "liq": "33.03301901",
+          "liqUsd": "11908.611601544400686966"
+        },
+        "bidx": 0,
+        "exid": 10979,
+        "exn": "pump.fun",
+        "liqUsd": "23817.223203088801373932",
+        "fa": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "mi": true
+      }
+    ],
+    "status": {
+      "timestamp": "2026-11-29T09:19:59.945Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 237,
+      "credit_count": 1
+    }
+  }
+}
