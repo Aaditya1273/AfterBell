@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // PULSE AfterBell MCP server (stdio). Thin client over a PULSE deployment's
-// HTTP API, so the CMC key stays on that server and never reaches the agent.
+// HTTP API, so the CoinGecko key stays on that server and never reaches the agent.
 //
 //   PULSE_URL=https://pulse.zen-web.workers.dev node mcp/server.mjs
 //
@@ -32,7 +32,7 @@ async function resolveRwa({ rwa_id, symbol }) {
 }
 
 const server = new McpServer({ name: "pulse-afterbell", version: "1.0.0" });
-const asset = { rwa_id: z.number().int().positive().optional().describe("CMC rwa_id, e.g. 14 for Tesla"), symbol: z.string().max(15).optional().describe("Ticker, e.g. TSLA") };
+const asset = { rwa_id: z.string().regex(/^[a-z0-9-]{1,100}$/).optional().describe("CoinGecko RWA ID, e.g. tesla"), symbol: z.string().max(15).optional().describe("Ticker, e.g. TSLA") };
 
 server.registerTool(
   "pre_trade_check",
@@ -44,7 +44,7 @@ server.registerTool(
       ...asset,
       side: z.enum(["buy", "sell"]).default("buy"),
       size_usd: z.number().positive().max(10_000_000).default(1000),
-      crypto_id: z.number().int().optional().describe("Specific token representation; default is the largest priced one"),
+      coin_id: z.string().regex(/^[a-z0-9-]{1,100}$/).optional().describe("Specific token by CoinGecko coin ID, e.g. tesla-xstock; default is the largest priced one"),
       region: z.enum(["US", "CA", "UK", "EU", "CH", "AU", "SG", "OTHER"]).optional().describe("Holder's region, for the issuer door check"),
     },
     annotations: { readOnlyHint: true, openWorldHint: true },
@@ -52,7 +52,7 @@ server.registerTool(
   async (a) => {
     try {
       const rwa_id = await resolveRwa(a);
-      return text(await get("/api/check", { rwa_id, side: a.side, size: a.size_usd, crypto_id: a.crypto_id, region: a.region }));
+      return text(await get("/api/check", { rwa_id, side: a.side, size: a.size_usd, coin_id: a.coin_id, region: a.region }));
     } catch (e) {
       return fail(e);
     }

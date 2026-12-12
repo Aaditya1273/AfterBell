@@ -17,7 +17,7 @@ export async function GET() {
   const [ledger, bellGap] = await Promise.all([check(LEDGER_SNAPSHOT), check("bell-gap:tesla")]);
   const ok = hasCgKey() && ledger.fresh && bellGap.fresh;
   return NextResponse.json(
-    { ok, now: now.toISOString(), schedule: `${REFRESH_CRON} (UTC)`, lastScheduledRun: lastScheduledRun(now).toISOString(), cmcKey: hasCgKey(), snapshots: { ledger, bellGap } },
+    { ok, now: now.toISOString(), schedule: `${REFRESH_CRON} (UTC)`, lastScheduledRun: lastScheduledRun(now).toISOString(), coingeckoKey: hasCgKey(), snapshots: { ledger, bellGap } },
     { status: ok ? 200 : 503, headers: { "cache-control": "no-store" } }
   );
 }

@@ -28,13 +28,13 @@ export const API: ApiRoute[] = [
     description:
       "AfterBell verdict for buying or selling a USD amount of a token right now: FAIR_NOW, WAIT_FOR_THE_BELL, SWITCH_WRAPPER, CANT_EXIT_AT_SIZE, NOT_WHAT_THE_NAME_SAYS, OFF_FAIR_NOW or NO_PRICE, with evidence rows, data receipts and the issuer's door (legal form, redemption, eligibility).",
     params: [
-      { name: "rwa_id", required: true, description: "CMC RWA ID of the underlying asset (14 = Tesla).", example: "14" },
+      { name: "rwa_id", required: true, description: "CoinGecko RWA ID of the underlying asset (14 = Tesla).", example: "14" },
       { name: "side", description: "buy or sell. Default buy.", enum: ["buy", "sell"], example: "buy" },
       { name: "size", description: "Order size in USD. Default 1000.", example: "1000" },
-      { name: "crypto_id", description: "A specific token; default is the largest priced one.", example: "37004" },
+      { name: "coin_id", description: "A specific token by CoinGecko coin ID; default is the largest priced one.", example: "tesla-xstock" },
       { name: "region", description: "Holder's region for the door check.", enum: ["US", "CA", "UK", "EU", "CH", "AU", "SG", "OTHER"], example: "SG" },
     ],
-    example: "/api/check?rwa_id=14&side=buy&size=1000",
+    example: "/api/check?rwa_id=tesla&side=buy&size=1000",
   },
   {
     path: "/api/ledger",
@@ -42,16 +42,16 @@ export const API: ApiRoute[] = [
     summary: "Reopen Ledger: closed-market prices graded against the next open",
     description:
       "Without rwa_id: the headline basket for the top-ranked stock RWAs (median miss vs the next open, share of windows that beat the last close, issuer ranking). With rwa_id: every graded window for that asset's tokens. Rebuilt after each US open.",
-    params: [{ name: "rwa_id", description: "Optional CMC RWA ID for one asset.", example: "14" }],
+    params: [{ name: "rwa_id", description: "Optional CoinGecko RWA ID for one asset.", example: "14" }],
     example: "/api/ledger",
   },
   {
     path: "/api/bell-gap",
     operationId: "bellGap",
     summary: "Last completed US market closure for one asset, hour by hour",
-    description: "Token path (CMC DEX candles) against the listed share, the last close, the reopen, and the closed-market premium in bps.",
-    params: [{ name: "rwa_id", required: true, description: "CMC RWA ID.", example: "14" }],
-    example: "/api/bell-gap?rwa_id=14",
+    description: "Token path (CoinGecko DEX candles) against the listed share, the last close, the reopen, and the closed-market premium in bps.",
+    params: [{ name: "rwa_id", required: true, description: "CoinGecko RWA ID.", example: "14" }],
+    example: "/api/bell-gap?rwa_id=tesla",
   },
   {
     path: "/api/session",
@@ -75,8 +75,8 @@ export const API: ApiRoute[] = [
   {
     path: "/api/rwa/map",
     operationId: "resolveAsset",
-    summary: "Resolve a ticker or name to CMC RWA identities",
-    description: "Search via /v5/real-world-assets/map (0 credits).",
+    summary: "Resolve a ticker or name to CoinGecko RWA identities",
+    description: "Search CoinGecko's RWA list by ticker or name.",
     params: [{ name: "q", required: true, description: "Ticker or name.", example: "TSLA" }],
     example: "/api/rwa/map?q=TSLA",
   },
@@ -85,8 +85,8 @@ export const API: ApiRoute[] = [
     operationId: "passport",
     summary: "Everything about one RWA",
     description: "Identity, tokens with issuers and chains, tokenized aggregate, listed-share reference and receipts.",
-    params: [{ name: "rwa_id", required: true, description: "CMC RWA ID.", example: "14" }],
-    example: "/api/rwa/passport?rwa_id=14",
+    params: [{ name: "rwa_id", required: true, description: "CoinGecko RWA ID.", example: "14" }],
+    example: "/api/rwa/passport?rwa_id=tesla",
   },
   {
     path: "/api/verify",
@@ -102,10 +102,10 @@ export const API: ApiRoute[] = [
   {
     path: "/api/evidence",
     operationId: "evidence",
-    summary: "The exact CMC response behind a receipt",
+    summary: "The exact CoinGecko response behind a receipt",
     description: "Returns the response envelope a receipt hashed, so anyone can recompute sha256 of its canonical JSON (keys sorted recursively). `matches` tells you whether the hash you passed reproduces.",
     params: [
-      { name: "endpoint", required: true, description: "A CMC endpoint PULSE uses.", example: "/v3/fear-and-greed/latest" },
+      { name: "endpoint", required: true, description: "A CoinGecko endpoint PULSE uses.", example: "/v3/fear-and-greed/latest" },
       { name: "params", description: "URL-encoded query string of the original call.", example: "" },
       { name: "hash", description: "The receipt's responseHash to compare.", example: "" },
     ],

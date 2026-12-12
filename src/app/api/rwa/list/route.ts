@@ -5,7 +5,7 @@ import { isCurrency } from "@/lib/currency";
 
 const TYPES = ["stock", "commodity", "currency", "government_security", "etf", "real_estate"];
 
-/** GET /api/rwa/list?asset_type=stock&convert=usd — tracked RWAs via /v5/real-world-assets/assets/list. */
+/** GET /api/rwa/list?asset_type=stock — RWAs by tokenized market cap via CoinGecko /rwas/markets. */
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
   const type = sp.get("asset_type") ?? undefined;

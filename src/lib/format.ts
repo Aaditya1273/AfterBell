@@ -73,7 +73,7 @@ export const ASSET_TYPE_LABEL: Record<string, string> = {
 export const shortHash = (h: string) => `${h.slice(0, 10)}…${h.slice(-6)}`;
 
 /**
- * CMC `about.description` can be Markdown with "### Question" sections and
+ * CoinGecko `about.description` can be Markdown with "### Question" sections and
  * [text](url) links. Split into titled sections and flatten links to text.
  */
 export function parseAbout(raw: string | null): { title: string | null; body: string }[] {

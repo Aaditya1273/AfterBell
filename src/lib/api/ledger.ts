@@ -38,7 +38,11 @@ export interface AssetLedger {
 
 async function gradeAsset(rwaId: string, symbol: string, name: string, tokens: TokenRepresentation[], maxTokens: number): Promise<AssetLedger> {
   const sessions = (await getDailyBars(symbol, "6mo", 0)).filter((b) => Date.parse(b.at) > Date.now() - (DAYS + 5) * 86_400_000);
-  const top = tokens.filter((t) => t.price != null).sort((a, b) => (b.marketCap ?? 0) - (a.marketCap ?? 0)).slice(0, maxTokens);
+  // Solana deployments first (the network AfterBell checks exits on), then by market cap.
+  const top = tokens
+    .filter((t) => t.price != null)
+    .sort((a, b) => Number(b.chains.includes("solana")) - Number(a.chains.includes("solana")) || (b.marketCap ?? 0) - (a.marketCap ?? 0))
+    .slice(0, maxTokens);
   const graded = await Promise.allSettled(
     top.map(async (t) => {
       const h = await tokenHistory(t.coinId);

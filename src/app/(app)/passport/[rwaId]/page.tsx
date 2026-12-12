@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${name}: tokens, issuers and a pre-trade check`,
     description: p
-      ? `${p.tokens.length} tokens track ${p.profile.name} on ${p.chains.length} chains. Check any of them against the ${p.profile.symbol} share, the US session and pool depth before you trade, with CoinMarketCap receipts.`
+      ? `${p.tokens.length} tokens track ${p.profile.name} on ${p.chains.length} chains. Check any of them against the ${p.profile.symbol} share, the US session and pool depth before you trade, with CoinGecko receipts.`
       : undefined,
     alternates: { canonical: `/passport/${id}` },
   };
@@ -137,7 +137,7 @@ export default async function PassportPage({ params, searchParams }: Props) {
                 <span className="font-medium text-foreground">{profile.symbol}</span>
                 <span>{ASSET_TYPE_LABEL[profile.assetType]}</span>
                 <TruthReceipt receipt={p.identityReceipt} display={String(profile.rwaId)} hideCue>
-                  <span className="rounded-full border px-2.5 py-0.5 text-xs font-medium text-foreground hover:border-foreground/40">CMC RWA ID {profile.rwaId}</span>
+                  <span className="rounded-full border px-2.5 py-0.5 text-xs font-medium text-foreground hover:border-foreground/40">CoinGecko RWA ID {profile.rwaId}</span>
                 </TruthReceipt>
                 {profile.rank != null && <span>Rank {profile.rank}</span>}
               </div>
@@ -179,7 +179,7 @@ export default async function PassportPage({ params, searchParams }: Props) {
                 </p>
               </>
             ) : (
-              <p className="text-sm text-muted-foreground">CMC returned no tokenized quote for this asset.</p>
+              <p className="text-sm text-muted-foreground">CoinGecko returned no tokenized quote for this asset.</p>
             )}
           </div>
           <dl className="grid grid-cols-2 content-center gap-x-6 gap-y-4 p-6 sm:p-7">
@@ -241,18 +241,18 @@ export default async function PassportPage({ params, searchParams }: Props) {
 
       <Section
         title={`Every token tracking ${profile.name}`}
-        lede={`${plural(p.tokens.length, "token")} from ${plural(p.issuers.length, "issuer")} on ${plural(p.chains.length, "chain")}. Each is a separate instrument with its own issuer, legal form and price.${p.tokens.some((t) => t.currency !== cur) ? ` Token prices are in ${p.tokens[0]?.currency}, as CMC returns them.` : ""}`}
+        lede={`${plural(p.tokens.length, "token")} from ${plural(p.issuers.length, "issuer")} on ${plural(p.chains.length, "chain")}. Each is a separate instrument with its own issuer, legal form and price.${p.tokens.some((t) => t.currency !== cur) ? ` Token prices are in ${p.tokens[0]?.currency}, as CoinGecko returns them.` : ""}`}
       >
         {p.tokens.length ? (
           <TokenTable tokens={p.tokens} refPrice={cur === "USD" || p.tokens[0]?.currency === "USD" ? refPrice : null} rwaId={profile.rwaId} checkable={showCheck} />
         ) : (
           <p className="rounded-[var(--radius-panel)] border bg-paper p-5 text-sm text-muted-foreground">
-            {profile.hasTokens === false ? "CMC reports no tokenized representations for this asset." : "No token representations were returned in the latest CMC quote."}
+            {profile.hasTokens === false ? "CoinGecko reports no tokenized representations for this asset." : "No token representations were returned in the latest CoinGecko quote."}
           </p>
         )}
       </Section>
 
-      <Section title="Who stands behind each token" lede="The asset, its CMC identity, each issuer and the chains its tokens live on.">
+      <Section title="Who stands behind each token" lede="The asset, its CoinGecko identity, each issuer and the chains its tokens live on.">
         <div className="rounded-[var(--radius-panel)] border bg-paper px-4 py-10 sm:px-10">
           <IdentityGraph passport={p} />
         </div>

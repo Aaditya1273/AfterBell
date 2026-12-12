@@ -26,7 +26,7 @@ export const REGION_LABEL: Record<Region, string> = {
 export interface Door {
   issuer: string;
   entity: string;
-  /** Matches CMC tokens[].issuer_name. */
+  /** Matches CoinGecko tokens[].issuer_name. */
   match: RegExp;
   sec: SecCategory;
   holds: string;

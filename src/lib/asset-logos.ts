@@ -1,6 +1,6 @@
 /**
- * Local fallback marks for a few underlying assets, used only when CMC's
- * /v5/real-world-assets/info returns no `about.logo`. Keyed by RWA symbol.
+ * Local fallback marks for a few underlying assets, used only when CoinGecko's
+ * Fallback when CoinGecko returns no image. Keyed by RWA symbol.
  */
 const LOCAL: Record<string, string> = {
   TSLA: "/pulse/logos/tesla.png",
@@ -8,4 +8,4 @@ const LOCAL: Record<string, string> = {
   SPCX: "/pulse/logos/spacex.png",
 };
 
-export const assetLogo = (symbol: string, cmcLogo: string | null): string | null => cmcLogo ?? LOCAL[symbol.toUpperCase()] ?? null;
+export const assetLogo = (symbol: string, cgLogo: string | null): string | null => cgLogo ?? LOCAL[symbol.toUpperCase()] ?? null;

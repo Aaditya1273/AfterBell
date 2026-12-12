@@ -13,14 +13,14 @@ const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], w
 
 const title = "PULSE: know if a tokenized stock's price is real before you trade";
 const description =
-  "Free pre-trade checker for tokenized stocks. AfterBell checks a token against its listed share, the US market session, pool depth and the issuer's terms, with a CoinMarketCap receipt for every number.";
+  "Free pre-trade checker for tokenized stocks. AfterBell checks a token against its listed share, the US market session, pool depth and the issuer's terms, with a CoinGecko receipt for every number.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: title, template: "%s · PULSE" },
   description,
   applicationName: SITE.name,
-  keywords: ["tokenized stocks", "pre-trade check", "xStocks", "Ondo Global Markets", "RWA", "CoinMarketCap API", "weekend premium", "MCP"],
+  keywords: ["tokenized stocks", "pre-trade check", "xStocks", "Ondo Global Markets", "RWA", "CoinGecko API", "weekend premium", "MCP"],
   alternates: { canonical: "/", types: { "text/markdown": "/llms.txt" } },
   openGraph: { title, description, type: "website", siteName: SITE.name, url: "/" },
   twitter: { card: "summary_large_image", title, description },

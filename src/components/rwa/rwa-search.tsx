@@ -170,7 +170,7 @@ export function RwaSearch({ variant = "hero", autoFocus = false }: { variant?: "
             ))}
             {state.status === "done" && results.length > 0 && (
               <p className="px-4 py-2 text-xs text-muted-foreground">
-                Resolved by /v5/real-world-assets/map {state.mode === "demo" && "· demo data"}
+                Resolved by CoinGecko /rwas/list {state.mode === "demo" && "· demo data"}
               </p>
             )}
           </div>

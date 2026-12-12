@@ -6,7 +6,7 @@ import { isCurrency } from "@/lib/currency";
 const FIELDS = ["rwa_id", "average_tokenized_price", "tokenized_market_cap", "tokenized_volume_24h"] as const;
 
 /**
- * GET /api/receipt?rwa_id=9&field=average_tokenized_price[&crypto_id=40238]
+ * GET /api/receipt?rwa_id=tesla&field=average_tokenized_price[&coin_id=tesla-xstock]
  * Returns the data receipt for one Passport value.
  */
 export async function GET(req: NextRequest) {
@@ -14,14 +14,14 @@ export async function GET(req: NextRequest) {
   const ids = parseRwaIds(sp.get("rwa_id"), 1);
   if (!ids) return badRequest("rwa_id must be a single CoinGecko RWA ID, e.g. tesla");
   const field = sp.get("field") ?? "average_tokenized_price";
-  const coinId = sp.get("crypto_id");
+  const coinId = sp.get("coin_id");
   if (!coinId && !(FIELDS as readonly string[]).includes(field)) return badRequest(`field must be one of ${FIELDS.join(", ")}`);
   const convert = sp.get("convert")?.toLowerCase() ?? "usd";
   try {
     const p = await getPassport(ids[0]);
     if (coinId) {
       const t = p.tokens.find((x) => String(x.coinId) === coinId);
-      return t?.priceReceipt ? NextResponse.json(t.priceReceipt) : badRequest("crypto_id is not a tracked representation of this RWA");
+      return t?.priceReceipt ? NextResponse.json(t.priceReceipt) : badRequest("coin_id is not a tracked token of this RWA");
     }
     if (field === "rwa_id") return NextResponse.json(p.identityReceipt);
     if (!p.aggregate) return NextResponse.json({ error: { kind: "not_found", title: "Quote unavailable" } }, { status: 404 });

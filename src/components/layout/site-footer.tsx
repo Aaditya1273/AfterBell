@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CG_HREF } from "@/components/attribution";
 import Link from "next/link";
 import { PulseMark } from "@/components/brand/logo";
 
@@ -13,7 +14,7 @@ export function SiteFooter() {
           </div>
           <p className="display mt-3 max-w-xs text-xl text-muted-foreground">Know if the price is real before you trade.</p>
           <p className="mt-6 max-w-sm text-xs leading-relaxed text-muted-foreground">
-            Token data from CoinMarketCap. Listed-share prices come from outside CMC and are labelled that way. Photo of the NYSE at night by{" "}
+            Token data from CoinGecko. Listed-share prices come from outside CoinGecko and are labelled that way. Photo of the NYSE at night by{" "}
             <a href="https://www.pexels.com/@keenan-constance-545154/" target="_blank" rel="noreferrer" className="underline underline-offset-2">
               Keenan Constance
             </a>{" "}
@@ -30,8 +31,11 @@ export function SiteFooter() {
           <Link href="/developers" className="hover:text-foreground">Evidence API</Link>
         </nav>
         <div className="flex flex-col gap-3 text-xs text-muted-foreground">
-          <span className="eyebrow">Data from</span>
-          <Image src="/pulse/logos/coinmarketcap-wordmark.png" alt="CoinMarketCap" width={288} height={50} className="h-auto w-36 dark:invert" />
+          <span className="eyebrow">Data by</span>
+          <a href={CG_HREF} target="_blank" rel="noopener" aria-label="CoinGecko">
+            <Image src="/pulse/logos/coingecko-wordmark.png" alt="CoinGecko" width={300} height={84} className="h-auto w-36" />
+          </a>
+          <p>Prices, tokens, issuers, pools and wallet balances from the CoinGecko API. Listed-share prices from Yahoo Finance.</p>
           <p>PULSE checks data. It isn&apos;t investment advice and never places trades.</p>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { TruthReceipt } from "@/components/receipt/truth-receipt";
 import { formatCompactMoney, formatMoney } from "@/lib/format";
 import type { TokenRepresentation } from "@/lib/types";
 
-const NA = <span className="text-muted-foreground">Not in CMC data</span>;
+const NA = <span className="text-muted-foreground">Not in CoinGecko data</span>;
 
 export function TokenCard({ token }: { token: TokenRepresentation }) {
   const price = formatMoney(token.price, token.currency);

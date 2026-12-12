@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { searchRwa } from "@/lib/api/rwa";
 import { badRequest, jsonError } from "@/lib/api/http";
 
-/** GET /api/rwa/map?q=TSLA — resolve a ticker or name to RWA identities via /v5/real-world-assets/map. */
+/** GET /api/rwa/map?q=TSLA — resolve a ticker or name to RWA identities via CoinGecko /rwas/list. */
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams.get("q")?.trim() ?? "";
   if (q.length > 64) return badRequest("Query too long");

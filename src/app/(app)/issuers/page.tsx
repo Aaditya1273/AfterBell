@@ -8,7 +8,7 @@ import { ErrorState } from "@/components/state/error-state";
 
 export const metadata: Metadata = {
   title: "Tokenized stock issuers",
-  description: "The issuers minting tokenized stocks and other real-world assets, as tracked by CoinMarketCap.",
+  description: "The issuers minting tokenized stocks and other real-world assets, as tracked by CoinGecko.",
   alternates: { canonical: "/issuers" },
 };
 
@@ -20,14 +20,14 @@ export default async function IssuersPage() {
         <div>
           <p className="eyebrow">Explore</p>
           <h1 className="mt-2 display text-4xl sm:text-5xl">Token issuers</h1>
-          <p className="mt-3 max-w-xl text-muted-foreground">The organisations CMC tracks as minting tokenized RWAs, from /v5/real-world-assets/issuers/list.</p>
+          <p className="mt-3 max-w-xl text-muted-foreground">The organisations CoinGecko tracks as minting tokenized RWAs, from /rwas/issuers/list.</p>
         </div>
         {!(result instanceof Error) && <DataModeBadge mode={result.mode} />}
       </div>
       {result instanceof Error ? (
         <ErrorState {...describeCgError(result)} />
       ) : result.issuers.length === 0 ? (
-        <p className="surface p-6 text-sm text-muted-foreground">CMC returned no issuers.</p>
+        <p className="surface p-6 text-sm text-muted-foreground">CoinGecko returned no issuers.</p>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {result.issuers.map((i) => (

@@ -24,7 +24,7 @@ export function GET() {
           responses: {
             "200": { description: "JSON result with receipts where applicable.", content: { "application/json": { schema: { type: "object" } } } },
             "4XX": { description: "Invalid request or not found.", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
-            "5XX": { description: "Upstream (CMC) unavailable, rate limited or not on the plan.", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
+            "5XX": { description: "Upstream (CoinGecko) unavailable, rate limited or not on the plan.", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
           },
         },
       },

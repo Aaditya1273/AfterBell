@@ -50,7 +50,7 @@ export default async function LedgerPage() {
       <header className="flex max-w-3xl flex-col gap-5">
         <h1 className="display text-4xl leading-[1.05] sm:text-6xl">Only the reopen can grade a closed-market price.</h1>
         <p className="text-[17px] leading-relaxed text-muted-foreground">
-          While the US market is shut, token venues agreeing with each other proves nothing. The Reopen Ledger takes every token price CMC recorded while the
+          While the US market is shut, token venues agreeing with each other proves nothing. The Reopen Ledger takes every token price CoinGecko recorded while the
           market was closed over the last 90 days and grades it against where the share actually opened next.
         </p>
       </header>
@@ -58,7 +58,7 @@ export default async function LedgerPage() {
       {result instanceof Error ? (
         <ErrorState {...describeCgError(result)} />
       ) : !result.live ? (
-        <p className="rounded-[var(--radius-panel)] border bg-paper p-6 text-sm text-muted-foreground">The Reopen Ledger needs live CMC history. Set CMC_API_KEY on the server.</p>
+        <p className="rounded-[var(--radius-panel)] border bg-paper p-6 text-sm text-muted-foreground">The Reopen Ledger needs live CoinGecko history. Set CMC_API_KEY on the server.</p>
       ) : (
         <>
           <section className="night -mx-4 flex flex-col gap-10 px-4 py-14 sm:-mx-6 sm:rounded-[var(--radius-panel)] sm:px-10 lg:mx-0">
@@ -83,7 +83,7 @@ export default async function LedgerPage() {
             </dl>
             <p className="text-[13px] text-night-muted">
               Built {formatEt(result.builtAt)} ({formatAgo(result.builtAt)}) on the top-ranked stock RWAs, and rebuilt after every US market open
-              {result.fresh ? "" : "; today's update is running now"}. Token history comes from CMC; the next open comes from the listed share, outside CMC.
+              {result.fresh ? "" : "; today's update is running now"}. Token history comes from CoinGecko; the next open comes from the listed share, outside CoinGecko.
               Each token&apos;s history call links to its receipt below.
             </p>
           </section>

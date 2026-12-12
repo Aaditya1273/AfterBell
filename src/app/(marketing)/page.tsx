@@ -13,10 +13,10 @@ import { ReceiptDocument } from "@/components/receipt/truth-receipt";
 import { WeekendTax } from "@/components/pulse/weekend-tax";
 import { Coverage } from "@/components/landing/coverage";
 
-// Live data on every visit: building it on a machine without CMC access would bake in an empty page.
+// Live data on every visit: building it on a machine without CoinGecko access would bake in an empty page.
 export const dynamic = "force-dynamic";
 
-/** The asset the landing follows end to end. Real CMC data, never a mockup. */
+/** The asset the landing follows end to end. Real CoinGecko data, never a mockup. */
 async function loadFeatured(): Promise<{ p: Passport; check: PreTradeAnswer | null } | null> {
   try {
     const { results } = await searchRwa("TSLA");
@@ -32,7 +32,7 @@ async function loadFeatured(): Promise<{ p: Passport; check: PreTradeAnswer | nu
 const FAQ = [
   [
     "What is PULSE?",
-    "PULSE is a free pre-trade checker for tokenized stocks. Before you buy or sell a token such as TSLAx or AAPLon, its AfterBell check compares the token's price with the listed share and the US market session, estimates how far your order would move its deepest pool, and shows what the token legally is. Every number links to the CoinMarketCap API response it came from.",
+    "PULSE is a free pre-trade checker for tokenized stocks. Before you buy or sell a token such as TSLAx or AAPLon, its AfterBell check compares the token's price with the listed share and the US market session, estimates how far your order would move its deepest pool, and shows what the token legally is. Every number links to the CoinGecko API response it came from.",
   ],
   [
     "Is a tokenized stock's weekend price real?",
@@ -40,7 +40,7 @@ const FAQ = [
   ],
   [
     "Where does the data come from?",
-    "Token prices, tokens, issuers and DEX pools come from the CoinMarketCap Pro API. The listed share's price comes from outside CMC and is labelled that way. Issuer terms come from each issuer's own documents, with the date they were checked.",
+    "Token prices, tokens, issuers and DEX pools come from the CoinGecko Pro API. The listed share's price comes from outside CoinGecko and is labelled that way. Issuer terms come from each issuer's own documents, with the date they were checked.",
   ],
   [
     "Can an AI agent use it?",
@@ -85,7 +85,7 @@ export default async function Landing() {
           {check ? (
             <VerdictTicket a={check} />
           ) : (
-            <p className="rounded-[var(--radius-panel)] border bg-paper p-6 text-sm text-muted-foreground">The live check couldn&apos;t load from CMC right now. Search for any token on the left.</p>
+            <p className="rounded-[var(--radius-panel)] border bg-paper p-6 text-sm text-muted-foreground">The live check couldn&apos;t load from CoinGecko right now. Search for any token on the left.</p>
           )}
         </div>
       </section>
@@ -137,7 +137,7 @@ export default async function Landing() {
             <div className="flex flex-col gap-5">
               <h2 className="rise-in display text-4xl leading-[1.1] sm:text-5xl">Every number comes with a receipt you can check.</h2>
               <p className="max-w-lg text-[17px] leading-relaxed text-muted-foreground">
-                Tap any figure to see the exact CoinMarketCap call and field it came from, when CMC updated it, when PULSE fetched it, what it cost, and a SHA-256
+                Tap any figure to see the exact CoinGecko call and field it came from, when CoinGecko updated it, when PULSE fetched it, what it cost, and a SHA-256
                 fingerprint of the response. PULSE serves that exact response too, so you can recompute the hash yourself.
               </p>
               <pre className="overflow-x-auto rounded-[var(--radius-chip)] border bg-background p-4 font-mono text-[12.5px] leading-relaxed">
@@ -190,7 +190,7 @@ export default async function Landing() {
             <h2 className="rise-in display text-4xl leading-[1.1] sm:text-5xl">Agents trade at 3 AM. Give them the check.</h2>
             <p className="max-w-lg text-[17px] leading-relaxed text-night-muted">
               The same verdict, evidence and receipts as JSON, and as an MCP server with four tools: pre-trade check, market session, issuer door and reopen grade.
-              The CMC key stays on the server.
+              The CoinGecko key stays on the server.
             </p>
             <Link href="/developers" className="self-start press rounded-full border border-night-line px-5 py-2.5 text-sm font-medium hover:border-night-text">
               Read the developer guide

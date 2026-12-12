@@ -50,7 +50,7 @@ function MarketSkeleton() {
         <div className="h-60 animate-pulse bg-paper" />
         <div className="h-60 animate-pulse bg-paper" />
       </div>
-      <p className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">Reading Fear &amp; Greed, Altcoin Season and global metrics from CMC…</p>
+      <p className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">Reading Fear &amp; Greed, Altcoin Season and global metrics from CoinGecko…</p>
     </div>
   );
 }
@@ -124,7 +124,7 @@ async function PulseMarket({ currency }: { currency: string }) {
               <p className="display text-2xl">
                 Total market cap is{" "}
                 <span className={cn(g.marketCapChange24h >= 0 ? "text-up" : "text-down")}>{formatPercent(g.marketCapChange24h, { signed: true })}</span>{" "}
-                versus yesterday, per CMC.
+                versus yesterday, per CoinGecko.
               </p>
             )}
           </>

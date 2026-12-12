@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "All tokenized real-world assets",
-  description: "Every real-world asset CoinMarketCap tracks, ranked, with its tokenized price, market cap and number of tokens.",
+  description: "Every real-world asset CoinGecko tracks, ranked, with its tokenized price, market cap and number of tokens.",
   alternates: { canonical: "/assets" },
 };
 
@@ -30,7 +30,7 @@ export default async function AssetsPage({ searchParams }: Props) {
         <div>
           <p className="eyebrow">Explore</p>
           <h1 className="mt-2 display text-4xl sm:text-5xl">All tracked RWAs</h1>
-          <p className="mt-3 max-w-xl text-muted-foreground">Ranked by CMC rwa_rank, with tokenized aggregate quotes from /v5/real-world-assets/assets/list.</p>
+          <p className="mt-3 max-w-xl text-muted-foreground">Ranked by tokenized market cap, with tokenized aggregate quotes from CoinGecko /rwas/markets.</p>
         </div>
         {!(result instanceof Error) && <DataModeBadge mode={result.mode} />}
       </div>
@@ -53,7 +53,7 @@ export default async function AssetsPage({ searchParams }: Props) {
       {result instanceof Error ? (
         <ErrorState {...describeCgError(result)} />
       ) : result.rows.length === 0 ? (
-        <p className="surface p-6 text-sm text-muted-foreground">CMC returned no RWAs for this filter.</p>
+        <p className="surface p-6 text-sm text-muted-foreground">CoinGecko returned no RWAs for this filter.</p>
       ) : (
         <div className="rows rounded-[var(--radius-panel)] border bg-paper p-2">
           <div className="hidden grid-cols-[3rem_1fr_9rem_8rem_8rem] gap-4 px-5 py-2.5 text-xs text-muted-foreground md:grid">

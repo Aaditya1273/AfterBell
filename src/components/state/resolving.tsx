@@ -3,8 +3,8 @@
  * in the order the server does it. Pure CSS, no client JS.
  */
 const STEPS = [
-  ["RWA identity", "/v5/real-world-assets/info"],
-  ["Tokenized quote", "/v5/real-world-assets/quotes/latest"],
+  ["RWA and its tokens", "/rwas/{id}"],
+  ["Token prices", "/coins/markets"],
   ["Chains & issuers", "/v2/cryptocurrency/info"],
 ];
 

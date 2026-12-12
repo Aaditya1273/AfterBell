@@ -63,7 +63,7 @@ export async function serveSnapshot<T>(key: string, build: () => Promise<T | nul
 }
 
 /**
- * Every CMC response PULSE served, by its receipt hash, so `/api/evidence` can
+ * Every CoinGecko response PULSE served, by its receipt hash, so `/api/evidence` can
  * return the exact bytes behind a receipt after the data cache has moved on.
  * ponytail: the Workers Cache API is per data centre and evictable; KV would be
  * global but the free plan allows 1,000 writes a day. Move to R2 if that matters.

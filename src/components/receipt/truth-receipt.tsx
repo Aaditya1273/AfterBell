@@ -54,7 +54,7 @@ export function ReceiptDocument({ receipt, display, animate = true }: { receipt:
       "Source",
       cg ? (
         <span key="s" className="flex items-center gap-2">
-          <Image src="/pulse/logos/coingecko-mark.svg" alt="" width={16} height={16} className="size-4" />
+          <Image src="/pulse/logos/coingecko-mark.png" alt="" width={16} height={16} className="size-4" />
           CoinGecko Pro API
         </span>
       ) : (

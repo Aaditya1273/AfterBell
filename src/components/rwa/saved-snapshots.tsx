@@ -12,7 +12,7 @@ import { ErrorState } from "@/components/state/error-state";
 
 type Snap = { rows: RwaListRow[]; currency: string; mode: DataMode };
 
-/** Saved RWAs with one batched /v5/real-world-assets/quotes/latest call. */
+/** Saved RWAs with one batched CoinGecko /rwas/markets call. */
 export function SavedSnapshots({ currency, editable = false, emptyHint }: { currency: string; editable?: boolean; emptyHint?: React.ReactNode }) {
   const saved = useSaved();
   const ids = saved.map((s) => s.rwaId).join(",");
@@ -26,7 +26,7 @@ export function SavedSnapshots({ currency, editable = false, emptyHint }: { curr
     fetch(`/api/rwa/quotes?rwa_id=${ids}&convert=${currency}`, { signal: ctrl.signal })
       .then(async (r) => {
         const body = await r.json();
-        setData(r.ok ? { key, snap: body } : { key, error: body?.error?.title ?? "CMC couldn’t return quotes right now." });
+        setData(r.ok ? { key, snap: body } : { key, error: body?.error?.title ?? "CoinGecko couldn’t return quotes right now." });
       })
       .catch((e: unknown) => {
         if ((e as Error).name !== "AbortError") setData({ key, error: "Couldn’t reach PULSE." });
@@ -77,7 +77,7 @@ export function SavedSnapshots({ currency, editable = false, emptyHint }: { curr
           );
         })}
       </div>
-      <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">Average tokenized price · /v5/real-world-assets/quotes/latest</p>
+      <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">Average tokenized price · CoinGecko /rwas/markets</p>
     </div>
   );
 }

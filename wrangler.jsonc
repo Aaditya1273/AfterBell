@@ -7,7 +7,7 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  // Next's fetch data cache (CMC responses, revalidate windows) lives in KV so credits aren't spent per request.
+  // Next's fetch data cache (CoinGecko responses, revalidate windows) lives in KV so credits aren't spent per request.
   "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "3b2ab80d9e0247ac8b23ce60ae475a7d" }],
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "pulse" }],
   "vars": { "SITE_URL": "https://pulse.zen-web.workers.dev" },

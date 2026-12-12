@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 // Rendered per request: a build-time render here would bake in the static-only fallback.
 export const dynamic = "force-dynamic";
 
-/** Static pages, plus a Passport per top stock RWA and a page per issuer. Static-only if CMC is unreachable. */
+/** Static pages, plus a Passport per top stock RWA and a page per issuer. Static-only if CoinGecko is unreachable. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const pages: MetadataRoute.Sitemap = [

@@ -101,7 +101,7 @@ export function BellCall() {
       ) : (
         <p className="text-sm text-muted-foreground">Calls open after Friday&apos;s close, for Monday&apos;s open.</p>
       )}
-      <p className="text-xs text-muted-foreground">Graded at the 9:30 ET open against the listed share (outside CMC). Scored on accuracy only: no points for trading.</p>
+      <p className="text-xs text-muted-foreground">Graded at the 9:30 ET open against the listed share (outside CoinGecko). Scored on accuracy only: no points for trading.</p>
     </div>
   );
 }

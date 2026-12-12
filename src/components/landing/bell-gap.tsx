@@ -179,11 +179,11 @@ export function BellGapChart({ g }: { g: BellGap }) {
             <figcaption className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-night-muted">
               <span className="flex items-center gap-2">
                 <span className="h-0.5 w-5 bg-night-text" aria-hidden />
-                {g.symbol} share (listed market, outside CMC)
+                {g.symbol} share (listed market, outside CoinGecko)
               </span>
               <span className="flex items-center gap-2">
                 <span className="h-0.5 w-5 bg-[#7aa2ff]" aria-hidden />
-                {g.token.symbol} by {g.token.issuer ?? "its issuer"} (CMC DEX candles)
+                {g.token.symbol} by {g.token.issuer ?? "its issuer"} (CoinGecko DEX candles)
               </span>
               <span>
                 {formatEt(g.from)} to {formatEt(g.to)}

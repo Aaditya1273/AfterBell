@@ -23,7 +23,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, fontFamily: "monospace", letterSpacing: 2, color: "#5b6158" }}>
           <span>EVERY ASSET EXPLAINED · EVERY NUMBER COMES WITH A RECEIPT</span>
-          <span style={{ color: "#2e6b4b", display: "flex", alignItems: "center", gap: 10 }}><span style={{ width: 12, height: 12, borderRadius: 6, background: "#2e6b4b" }} />CMC SOURCED</span>
+          <span style={{ color: "#2e6b4b", display: "flex", alignItems: "center", gap: 10 }}><span style={{ width: 12, height: 12, borderRadius: 6, background: "#2e6b4b" }} />CoinGecko SOURCED</span>
         </div>
       </div>
     ),

@@ -5,7 +5,7 @@ import { isCurrency, type Currency } from "@/lib/currency";
 
 const CURRENCY_COOKIE = "currency";
 
-/** Persist the display currency in a cookie so server-rendered CMC calls can use it. */
+/** Persist the display currency in a cookie so server-rendered CoinGecko calls can use it. */
 export async function setCurrency(value: Currency): Promise<void> {
   if (!isCurrency(value)) return;
   const cookieStore = await cookies();

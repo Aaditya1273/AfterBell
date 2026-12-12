@@ -3,11 +3,11 @@ import type { VerificationStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const COPY: Record<VerificationStatus, { short: string; long: string }> = {
-  verified: { short: "CMC sourced", long: "Verified from CMC response" },
-  demo: { short: "Demo data", long: "Demo data — not a live CMC response" },
-  unavailable: { short: "Not in CMC data", long: "Not available in CMC data" },
-  error: { short: "Source error", long: "CMC request failed" },
-  external: { short: "Outside CMC", long: "Reference value from outside CMC" },
+  verified: { short: "CoinGecko sourced", long: "Verified from CoinGecko response" },
+  demo: { short: "Demo data", long: "Demo data — not a live CoinGecko response" },
+  unavailable: { short: "Not in CoinGecko data", long: "Not available in CoinGecko data" },
+  error: { short: "Source error", long: "CoinGecko request failed" },
+  external: { short: "Outside CoinGecko", long: "Reference value from outside CoinGecko" },
 };
 
 const ICON = { verified: Check, demo: FlaskConical, unavailable: Minus, error: TriangleAlert, external: Globe } as const;

@@ -39,7 +39,7 @@ export function WeekendTax() {
         ))}
       </ol>
       <p className="text-[13px] text-muted-foreground">
-        The median weekend token price (CMC) against the share&apos;s next open (outside CMC). Above zero, weekend buyers paid more than the open; below zero, less.{" "}
+        The median weekend token price (CoinGecko) against the share&apos;s next open (outside CoinGecko). Above zero, weekend buyers paid more than the open; below zero, less.{" "}
         <Link href="/ledger" className="font-medium text-action hover:underline">
           Full ledger
         </Link>

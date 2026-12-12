@@ -6,7 +6,7 @@ import { setCurrency } from "@/app/actions/currency";
 import { SUPPORTED_CURRENCIES, type Currency } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 
-/** Segmented USD / EUR / INR switch. Quotes are re-requested from CMC with `convert`. */
+/** Segmented USD / EUR / INR switch. Quotes are re-requested from CoinGecko with `convert`. */
 export function CurrencySelector({ value }: { value: Currency }) {
   const router = useRouter();
   const [pending, start] = useTransition();

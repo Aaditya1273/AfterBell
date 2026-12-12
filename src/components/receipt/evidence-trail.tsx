@@ -1,7 +1,7 @@
 import { formatUtcTime, shortHash } from "@/lib/format";
 import type { ResponseMeta } from "@/lib/types";
 
-/** Every CMC response behind a page, with its fingerprint. */
+/** Every CoinGecko response behind a page, with its fingerprint. */
 export function EvidenceTrail({ responses }: { responses: ResponseMeta[] }) {
   if (!responses.length) return null;
   return (

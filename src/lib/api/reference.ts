@@ -3,9 +3,9 @@ import { responseHash } from "@/lib/receipt";
 import type { ReferencePrice } from "@/lib/types";
 
 /**
- * Listed-share reference prices. CMC has no quote for the underlying stock,
+ * Listed-share reference prices. CoinGecko has no quote for the underlying stock,
  * so these come from Yahoo Finance's public chart API and are always labelled
- * "outside CMC" (verificationStatus "external"), never "verified".
+ * "outside CoinGecko" (verificationStatus "external"), never "verified".
  *
  * ponytail: unofficial keyless Yahoo endpoint, fine for a demo; swap for a
  * licensed feed (Polygon, Nasdaq Basic) before any commercial use.

@@ -33,7 +33,7 @@ await check("Health: snapshots meet their freshness target (/api/health)", async
   return h.status === 200 && h.json.ok === true;
 });
 await check("AfterBell returns a verdict with receipts (/api/check, Tesla)", async () => {
-  const c = await get("/api/check?rwa_id=14&side=buy&size=1000");
+  const c = await get("/api/check?rwa_id=tesla&side=buy&size=1000");
   return c.status === 200 && typeof c.json.verdict?.code === "string" && c.json.receipts?.tokenPrice?.responseHash?.length === 64;
 });
 await check("A live receipt's SHA-256 recomputes here (/api/evidence)", async () => {
@@ -41,7 +41,7 @@ await check("A live receipt's SHA-256 recomputes here (/api/evidence)", async ()
   return e.status === 200 && sha256(e.json.response) === e.json.responseHash;
 });
 await check("Live depth receipt: response hash reproduces and its value is what its field says", async () => {
-  const c = await get("/api/check?rwa_id=14&side=buy&size=1000");
+  const c = await get("/api/check?rwa_id=tesla&side=buy&size=1000");
   const r = c.json.receipts?.depth;
   if (!r) throw new Error("no depth receipt in this check");
   const q = new URLSearchParams({ endpoint: r.endpoint, params: new URLSearchParams(r.params).toString(), hash: r.responseHash });

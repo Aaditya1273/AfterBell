@@ -168,7 +168,7 @@ export function CommandPalette({ compact = false }: { compact?: boolean }) {
           </div>
 
           <div className="flex items-center justify-between px-4 py-2 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-            <span>Resolved by /v5/real-world-assets/map</span>
+            <span>Resolved by CoinGecko /rwas/list</span>
             <span className="flex items-center gap-1">
               Open passport <ArrowRight className="size-3" />
             </span>

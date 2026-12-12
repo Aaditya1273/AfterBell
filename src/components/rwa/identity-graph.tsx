@@ -11,12 +11,12 @@ function Stem({ delay, className }: { delay: number; className?: string }) {
   return <div className={cn("draw mx-auto h-8 w-px bg-foreground/30", className)} style={d(delay)} aria-hidden />;
 }
 
-/** Group tokens under the issuer CMC names on each token. */
+/** Group tokens under the issuer CoinGecko names on each token. */
 function byIssuer(tokens: TokenRepresentation[]) {
   const groups = new Map<string, { id: string | null; name: string; tokens: TokenRepresentation[] }>();
   for (const t of tokens) {
     const key = t.issuer?.id ?? "__none";
-    if (!groups.has(key)) groups.set(key, { id: t.issuer?.id ?? null, name: t.issuer?.name ?? "Issuer not in CMC data", tokens: [] });
+    if (!groups.has(key)) groups.set(key, { id: t.issuer?.id ?? null, name: t.issuer?.name ?? "Issuer not in CoinGecko data", tokens: [] });
     groups.get(key)!.tokens.push(t);
   }
   return [...groups.values()].sort((a, b) => b.tokens.length - a.tokens.length);
@@ -24,7 +24,7 @@ function byIssuer(tokens: TokenRepresentation[]) {
 
 /**
  * Underlying asset → RWA ID → issuers → tokens → chains.
- * A readable composition rather than a force graph; every node is real CMC data.
+ * A readable composition rather than a force graph; every node is real CoinGecko data.
  */
 export function IdentityGraph({ passport, compact = false }: { passport: Passport; compact?: boolean }) {
   const { profile, tokens, chains } = passport;
@@ -59,14 +59,14 @@ export function IdentityGraph({ passport, compact = false }: { passport: Passpor
             <p className="font-sans text-2xl font-semibold text-pulse tabular">#{profile.rwaId}</p>
           </div>
         </div>
-        <p className="mt-2 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">{ASSET_TYPE_LABEL[profile.assetType]} · stable CMC identity</p>
+        <p className="mt-2 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">{ASSET_TYPE_LABEL[profile.assetType]} · stable CoinGecko identity</p>
       </div>
 
       <Stem delay={380} />
 
       {groups.length === 0 ? (
         <p className="reveal mx-auto rounded-xl border border-dashed px-5 py-4 text-sm text-muted-foreground" style={d(450)}>
-          {profile.hasTokens === false ? "CMC reports no tokenized representations." : "No token representations in the latest CMC quote."}
+          {profile.hasTokens === false ? "CoinGecko reports no tokenized representations." : "No token representations in the latest CoinGecko quote."}
         </p>
       ) : (
         <>
@@ -123,13 +123,13 @@ export function IdentityGraph({ passport, compact = false }: { passport: Passpor
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground">Not available in CMC data</p>
+              <p className="text-sm text-muted-foreground">Not available in CoinGecko data</p>
             )}
           </div>
         </>
       )}
       <figcaption className="mt-8 text-center text-xs text-muted-foreground">
-        Tokenized representations can share an underlying asset while differing in issuer, token and chain. Read from CMC responses; nothing inferred.
+        Tokenized representations can share an underlying asset while differing in issuer, token and chain. Read from CoinGecko responses; nothing inferred.
       </figcaption>
     </figure>
   );

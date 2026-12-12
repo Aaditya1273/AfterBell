@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  ["Search", "Ticker or name, resolved through CMC’s RWA ID Map at zero credits."],
+  ["Search", "Ticker or name, resolved through CoinGecko’s RWA ID Map at zero credits."],
   ["Identify", "One stable rwa_id for the asset — not an ambiguous ticker."],
   ["Explain", "Issuers, token representations and chains, on one Passport."],
   ["Verify", "Every important number opens its receipt."],
@@ -58,7 +58,7 @@ export default async function ExplorePage({ searchParams }: Props) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         {[
-          ["/assets", "All tracked RWAs", "Ranked by rwa_rank, with tokenized aggregates. Filter by stock, commodity, ETF…"],
+          ["/assets", "All tracked RWAs", "Ranked by tokenized market cap, with tokenized aggregates. Filter by stock, commodity, ETF…"],
           ["/issuers", "Issuers", "The organisations minting tokenized assets, and every token each one issued."],
         ].map(([href, t, d]) => (
           <Link key={href} href={href} className="surface group flex items-end justify-between gap-6 p-7 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:[box-shadow:var(--shadow-lift)]">

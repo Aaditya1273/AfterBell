@@ -49,7 +49,7 @@ export function PatienceSaved() {
           </li>
         ))}
       </ul>
-      <p className="text-xs text-muted-foreground">Net of the times waiting was wrong. Graded against the listed share&apos;s open (outside CMC).</p>
+      <p className="text-xs text-muted-foreground">Net of the times waiting was wrong. Graded against the listed share&apos;s open (outside CoinGecko).</p>
     </div>
   );
 }
