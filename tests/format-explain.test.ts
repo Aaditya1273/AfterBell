@@ -67,9 +67,9 @@ describe("explainPassport", () => {
 import { parseAbout } from "@/lib/format";
 
 describe("parseAbout", () => {
-  it("splits CMC markdown Q&A sections and flattens links", () => {
+  it("splits markdown Q&A sections and flattens links", () => {
     const s = parseAbout(
-      "### What is Tesla? Tesla makes EVs. ### How to trade it? Via [TSLA](https://coinmarketcap.com/currencies/tesla-tokenized-stock-xstock/) on **exchanges**."
+      "### What is Tesla? Tesla makes EVs. ### How to trade it? Via [TSLA](https://www.coingecko.com/en/coinies/tesla-tokenized-stock-xstock/) on **exchanges**."
     );
     expect(s).toEqual([
       { title: "What is Tesla?", body: "Tesla makes EVs." },
