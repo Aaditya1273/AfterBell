@@ -33,7 +33,7 @@ async function loadFeatured(): Promise<{ p: Passport; check: PreTradeAnswer | nu
 const FAQ = [
   [
     "What is AfterBell?",
-    "AfterBell is a free pre-trade check for tokenized stocks on Solana. Before you buy or sell a token such as TSLAx or NVDAx, it compares the token's price with the listed share and the US market session, estimates how far your order would move the Solana pools you would trade into, and shows what the token legally is. Connect a wallet and it checks every tokenized stock you hold. Every number links to the CoinGecko API response it came from.",
+    "AfterBell is a free pre-trade check for tokenized stocks on Solana. Before you buy or sell a token such as TSLAx or NVDAx, it compares the token's price with the listed share and the US market session, estimates how far your order would move the Solana pools you would trade into, and shows what the token legally is. Connect a wallet and it checks every tokenized stock you hold, and whether a Kamino loan against them would survive the next market closure. Every number links to the CoinGecko API response it came from.",
   ],
   [
     "Is a tokenized stock's weekend price real?",
@@ -45,7 +45,7 @@ const FAQ = [
   ],
   [
     "Can an AI agent use it?",
-    "Yes. There is a JSON API with an OpenAPI 3.1 description, an llms.txt guide, and an MCP server with five tools: pre-trade check, Solana wallet check, market session, issuer door and reopen grade. The API key stays on AfterBell's server.",
+    "Yes. There is a JSON API with an OpenAPI 3.1 description, an llms.txt guide, and an MCP server with seven tools: pre-trade check, Solana wallet check, Liquidation Shield, Squeeze Watch, market session, issuer door and reopen grade. The API key stays on AfterBell's server.",
   ],
   ["Is this investment advice?", "No. AfterBell checks data and says where it came from. It never recommends a trade and never places one."],
 ] as const;
@@ -53,7 +53,7 @@ const FAQ = [
 const CHECKS = [
   ["The session", "Is the US market open? When it isn't, nothing live can confirm a token's price, so the check widens its band and says so."],
   ["The share", "The listed share's live price, or its last after-hours print. A token is measured against it, not against other tokens."],
-  ["The exit", "The deepest DEX pool for that exact token, and how far your order size would move it. Pools that haven't traded in a day are flagged."],
+  ["The exit", "The deepest Solana pools that pay cash for that exact token, and how far your order would move them. Pool Guard leaves out pools that pay in a meme coin and flags fresh, thin or off-price ones."],
   ["The door", "What you legally hold, how the issuer lets holders in and out, the minimum, and whether it's open where you live. From the issuer's own documents."],
 ] as const;
 
@@ -163,6 +163,33 @@ export default async function Landing() {
         </div>
       </section>
 
+      {/* Shield + Squeeze */}
+      <section className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-24 sm:px-6 lg:px-10">
+        <h2 className="rise-in display max-w-3xl text-4xl leading-[1.1] sm:text-5xl">Two weekend risks a price chart doesn&apos;t show.</h2>
+        <div className="grid gap-5 lg:grid-cols-2">
+          {[
+            [
+              "/shield",
+              "Liquidation Shield",
+              "Lending on Solana runs all weekend; the share doesn't trade. AfterBell reads your Kamino xStocks loan, finds where it liquidates, and grades it against every closure of the last 90 days. A public TSLAx loan with a 6.9% buffer would not have survived Tesla's −9.7% reopen on 7 Dec; repaying about $1,000 fixes it.",
+              "Would my loan survive?",
+            ],
+            [
+              "/squeeze",
+              "Squeeze Watch",
+              "Anyone can pair a meme coin with a tokenized stock. In August a meme coin cornered half of tokenized HIMS on Robinhood Chain and printed $132.64 against a $28.84 close. AfterBell scans every such pool on Solana, holds it to CoinGecko's price, and never counts a meme pool as an exit.",
+              "See the pools",
+            ],
+          ].map(([href, t, d, cta]) => (
+            <Link key={href} href={href} className="surface press flex flex-col gap-3 p-6 hover:border-foreground/40">
+              <p className="eyebrow">{t}</p>
+              <p className="text-[16px] leading-relaxed text-muted-foreground">{d}</p>
+              <span className="mt-auto text-sm font-medium text-action">{cta} →</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Receipts */}
       {featured?.p.aggregate && priceReceipt && (
         <section className="bg-paper">
@@ -222,7 +249,7 @@ export default async function Landing() {
           <div className="flex flex-col gap-4">
             <h2 className="rise-in display text-4xl leading-[1.1] sm:text-5xl">Agents trade at 3 AM. Give them the check.</h2>
             <p className="max-w-lg text-[17px] leading-relaxed text-night-muted">
-              The same verdict, evidence and receipts as JSON, and as an MCP server with five tools: pre-trade check, Solana wallet check, market session, issuer door and reopen grade.
+              The same verdict, evidence and receipts as JSON, and as an MCP server with seven tools: pre-trade check, Solana wallet check, Liquidation Shield, Squeeze Watch, market session, issuer door and reopen grade.
               The CoinGecko key stays on the server.
             </p>
             <Link href="/developers" className="self-start press rounded-full border border-night-line px-5 py-2.5 text-sm font-medium hover:border-night-text">
@@ -236,7 +263,7 @@ export default async function Landing() {
                   null,
                   2
                 )
-              : `claude mcp add pulse -- node mcp/server.mjs`}
+              : `claude mcp add afterbell -- node mcp/server.mjs`}
           </pre>
         </div>
       </section>
