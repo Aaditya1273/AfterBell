@@ -75,7 +75,10 @@ export const API: ApiRoute[] = [
     summary: "Reopen Ledger: closed-market prices graded against the next open",
     description:
       "Without rwa_id: the headline basket for the top-ranked stock RWAs (median miss vs the next open, share of windows that beat the last close, issuer ranking). With rwa_id: every graded window for that asset's tokens. Rebuilt after each US open.",
-    params: [{ name: "rwa_id", description: "Optional CoinGecko RWA ID for one asset.", example: "tesla" }],
+    params: [
+      { name: "rwa_id", description: "Optional CoinGecko RWA ID for one asset.", example: "tesla" },
+      { name: "format", description: "csv for every graded window as a CSV dataset (one row per token per closure).", enum: ["csv"], example: "csv" },
+    ],
     example: "/api/ledger",
   },
   {

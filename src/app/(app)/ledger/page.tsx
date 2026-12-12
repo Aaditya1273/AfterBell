@@ -153,6 +153,22 @@ export default async function LedgerPage() {
               </div>
             ))}
           </section>
+
+          <section className="flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
+            <h2 className="display text-2xl text-foreground sm:text-3xl">Method and data</h2>
+            <p className="max-w-3xl">
+              For each token: CoinGecko hourly prices for 90 days (<code>/coins/{"{id}"}/market_chart</code>). For each US closure (overnight, weekend, holiday) between one
+              session&apos;s close and the next open, every token price while the share couldn&apos;t trade is compared with the share&apos;s next opening print (outside
+              CoinGecko). A window&apos;s grade is the median premium; the token &quot;beats the close&quot; when that median sits nearer the reopen than the last close did. The
+              token&apos;s lowest closed-market price is kept too: the Liquidation Shield uses the worse of it and the reopen gap. Tokens priced as N shares are normalised.
+            </p>
+            <p>
+              <a href="/api/ledger?format=csv" className="font-medium text-action hover:underline">
+                Download every graded window (CSV)
+              </a>{" "}
+              · <a href="/api/ledger" className="font-medium text-action hover:underline">JSON</a> · rebuilt after each US open.
+            </p>
+          </section>
         </>
       )}
     </div>
