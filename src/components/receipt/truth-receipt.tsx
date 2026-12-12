@@ -10,6 +10,7 @@ import { useIsMobile, useReducedMotion } from "@/hooks/use-media";
 import { formatUtcTime } from "@/lib/format";
 import { recordVerification } from "@/lib/local";
 import type { EvidenceReceipt } from "@/lib/types";
+import { sha256Canonical } from "@/lib/canonical";
 import { cn } from "@/lib/utils";
 
 const CG_BASE = "https://pro-api.coingecko.com/api/v3";
@@ -38,6 +39,42 @@ function CopyButton({ text, label }: { text: string; label: string }) {
 }
 
 /** The receipt: value, source, where, when, cost, fingerprint, verdict — in that order. */
+/** Fetch the stored response and recompute its sha256 here, in the viewer's browser. */
+function BrowserVerify({ url, expected }: { url: string; expected: string }) {
+  const [state, setState] = useState<"idle" | "busy" | "match" | "mismatch" | "error">("idle");
+  const [got, setGot] = useState("");
+  async function verify() {
+    setState("busy");
+    try {
+      const body = (await (await fetch(url)).json()) as { response?: unknown };
+      if (body.response === undefined) throw new Error("no response");
+      const h = await sha256Canonical(body.response);
+      setGot(h);
+      setState(h === expected ? "match" : "mismatch");
+    } catch {
+      setState("error");
+    }
+  }
+  if (state === "match")
+    return (
+      <p className="text-xs font-medium text-pulse" role="status">
+        <Check className="mr-1 inline size-3.5" aria-hidden />
+        Recomputed in your browser: sha256 matches
+      </p>
+    );
+  if (state === "mismatch")
+    return (
+      <p className="text-xs font-medium text-brass" role="status">
+        Hash differs ({got.slice(0, 10)}…): the stored response has rotated out; the receipt still names the call to replay.
+      </p>
+    );
+  return (
+    <button type="button" onClick={verify} disabled={state === "busy"} className="press rounded-full bg-action px-3 py-1.5 text-xs font-medium text-action-foreground disabled:opacity-60">
+      {state === "busy" ? "Verifying…" : state === "error" ? "Couldn't fetch; retry" : "Verify in your browser"}
+    </button>
+  );
+}
+
 export function ReceiptDocument({ receipt, display, animate = true }: { receipt: EvidenceReceipt; display: string; animate?: boolean }) {
   const reduced = useReducedMotion();
   const query = new URLSearchParams(receipt.params).toString();
@@ -137,9 +174,12 @@ export function ReceiptDocument({ receipt, display, animate = true }: { receipt:
         </div>
         <pre className="mt-2 overflow-x-auto rounded-lg border bg-background p-3 font-mono text-[11px] leading-relaxed">{curl}</pre>
         {cg && receipt.mode === "live" && (
-          <a href={evidenceUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-medium underline underline-offset-4">
-            Open the exact response AfterBell hashed
-          </a>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <BrowserVerify url={evidenceUrl} expected={receipt.responseHash} />
+            <a href={evidenceUrl} target="_blank" rel="noreferrer" className="text-xs font-medium underline underline-offset-4">
+              Open the exact response AfterBell hashed
+            </a>
+          </div>
         )}
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
           Recompute sha256 over that response&apos;s canonical JSON to check the fingerprint. A fresh curl returns a newer CoinGecko response and therefore a new hash.

@@ -60,3 +60,12 @@ describe("makeReceipt", () => {
     );
   });
 });
+
+describe("browser hash", () => {
+  it("Web Crypto sha256 of canonical JSON matches the server's responseHash", async () => {
+    const { sha256Canonical } = await import("@/lib/canonical");
+    const { responseHash } = await import("@/lib/receipt");
+    const v = { b: [1, { d: "x", c: null }], a: 2.5 };
+    expect(await sha256Canonical(v)).toBe(responseHash(v));
+  });
+});

@@ -1,18 +1,8 @@
 import { createHash } from "node:crypto";
 import type { EvidenceReceipt, ResponseMeta } from "./types";
+import { canonicalJson } from "./canonical";
 
-/**
- * Canonical JSON: object keys sorted recursively, so the same response always
- * serialises to the same string regardless of key order.
- */
-export function canonicalJson(value: unknown): string {
-  if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "null";
-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
-  const entries = Object.entries(value as Record<string, unknown>)
-    .filter(([, v]) => v !== undefined)
-    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonicalJson(v)}`).join(",")}}`;
-}
+export { canonicalJson };
 
 /** SHA-256 response integrity fingerprint of a JSON payload. */
 export function responseHash(payload: unknown): string {
